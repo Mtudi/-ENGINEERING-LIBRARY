@@ -1,75 +1,55 @@
-# Three.js Shared Resource Ownership Lab
+# Shared Resource Ownership Lab — Version 2
 
-- **Status:** Implemented prototype; runtime validation pending
-- **Evidence:** PARTIALLY VERIFIED — source implementation and static review only
-- **Purpose:** Demonstrate safe disposal of one texture shared by multiple independent Three.js payloads.
-- **Dependency:** Three.js 0.180.0 via jsDelivr import map.
+- **Status:** Redesigned prototype; browser validation pending
+- **Evidence:** PARTIALLY VERIFIED — source-level review only
+- **Dependency:** Three.js 0.180.0 via jsDelivr import map
+- **Purpose:** Make shared texture ownership observable through a 3D scene, ownership map, runtime counters, and event trace.
 
-## Run
+## What changed in V2
 
-Serve this directory over HTTP:
+- Rebuilt the interface as an engineering instrument rather than a generic dashboard.
+- Added a bounded scene (maximum eight consumers) so the 3D layout remains legible.
+- Added a live ownership map and event trace for Acquire / Release / final Dispose.
+- Added individual release and release-all operations.
+- Added transaction-style rollback for failures during consumer creation.
+- Added per-consumer idempotency guard so one lease cannot be released twice.
+- Kept geometry and material consumer-owned; the shared texture remains manager-owned.
+- Preserved reduced-motion support, ResizeObserver cleanup, and renderer teardown.
 
-```bash
-python -m http.server 8000
-```
+## Ownership contract
 
-Open `http://localhost:8000` and use the controls. An internet connection is required for the pinned Three.js CDN module.
+- Every successfully created consumer acquires exactly one shared texture lease.
+- Every consumer releases that lease at most once.
+- A consumer disposes only its own geometry and material.
+- The shared texture is disposed only when the manager reference count reaches zero.
+- The manager clears its texture pointer after final disposal; the next consumer creates a fresh texture.
 
-## Experiment design
+## Controlled validation procedure
 
-- **Create consumer:** creates one geometry and one material, then acquires the shared texture.
-- **Create 5 consumers:** creates five independent geometries/materials that all reference the same texture object.
-- **Dispose all:** disposes each consumer's geometry and material, then releases its texture reference.
-- **Final release:** the shared texture is disposed and its manager reference is cleared only when the reference count reaches zero.
+1. Create one consumer; refs should become 1.
+2. Create five consumers; refs should become 6, while the manager still owns one texture object.
+3. Release one; refs should become 5 and the remaining consumers should still render.
+4. Release all; refs should become 0 and the manager should dispose the texture.
+5. Create a new consumer; refs should return to 1 with a newly allocated texture.
+6. Repeat at least ten cycles and compare renderer counters after each cycle.
 
-The texture manager owns the shared texture lifetime. Payloads own their geometry and material. A payload releases its acquired texture reference exactly once.
+The expected values are hypotheses derived from the code path, not measured browser results.
 
-## Expected behavior (hypothesis, not a runtime result)
+## Known limitations
 
-| Action | Payloads | Shared texture refs | Shared texture lifetime |
-|---|---:|---:|---|
-| Initial | 0 | 0 | Not allocated |
-| Create one | 1 | 1 | Allocated |
-| Create five more | 6 | 6 | Same texture remains allocated |
-| Dispose all | 0 | 0 | Disposed after final release |
-| Create again | 1 | 1 | New texture allocated |
+- The experiment demonstrates one shared CanvasTexture, not a general-purpose asset cache.
+- The reference count is a simple integer and assumes synchronous acquire/release; asynchronous loading needs cancellation and lease tokens.
+- A production asset manager should define ownership for textures nested in shader uniforms, render targets, GLTF caches, ImageBitmap sources, and addon-specific resources.
+- Renderer counters are not GPU bytes and can include internal resources.
+- No browser runtime, WebGL, E2E, GPU profiling, mobile-device, or screen-reader test has been performed.
 
-The renderer texture count should increase by one for the shared texture, not once per consumer. Renderer internals may affect absolute counts; compare deltas and repeated cycles rather than expecting zero.
+## Validation status
 
-## Controlled validation
-
-1. Record the initial geometry, texture, and shared-reference counters.
-2. Create one consumer; verify references = 1.
-3. Create five more; verify references = 6 and only one shared texture is owned by the manager.
-4. Dispose all; verify references = 0.
-5. Repeat at least 10 cycles and watch for unbounded counter growth.
-6. Create one consumer again to verify the manager can allocate a fresh texture after the previous one was disposed.
-
-Record browser/version, OS/device, GPU if known, and WebGL status. For stronger evidence, inspect browser memory tooling; renderer counters are not physical GPU byte measurements.
-
-## Invariants
-
-- Reference count never becomes negative.
-- Every successful acquire has exactly one matching release.
-- A shared texture is disposed only at reference count zero.
-- Geometry and material lifetimes remain local to each payload.
-- The manager clears its texture pointer after disposal so a later acquire creates a fresh texture.
-
-## Failure modes and limitations
-
-- A missing release causes a retained texture and a positive reference count.
-- A double release triggers an explicit underflow error.
-- Disposing the shared texture from an individual material/payload would break other consumers; this implementation deliberately does not do that.
-- This is a focused example, not a general asset manager. Production systems may need cache keys, async-load cancellation, ownership tokens, failure-safe transactions, and explicit handling for textures nested in shader uniforms, render targets, GLTF assets, and ImageBitmap sources.
-- No automated browser, WebGL, GPU-memory, mobile-device, or E2E test has been performed yet.
-
-## Validation log
-
-- **Source review:** completed for this experiment's ownership model and release paths.
-- **JavaScript syntax:** pending local parser check after commit.
-- **Browser / WebGL interaction:** NOT RUN.
-- **GPU profiling / memory snapshots:** NOT RUN.
-- **Accessibility:** static controls use native buttons and a live status region; full keyboard/screen-reader verification NOT RUN.
+- **Static source review:** performed.
+- **JavaScript parser check:** pending.
+- **Browser / WebGL:** NOT RUN.
+- **Performance profiling:** NOT RUN.
+- **Accessibility audit:** NOT RUN; native buttons, visible focus, and live status/event regions are present but require verification.
 
 ## References
 
