@@ -35,6 +35,13 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
 ## Start here
+- [Developer Tools Discovery — Round 05: 3D Animation & Physics](research/ROUND-05-3D-ANIMATION-PHYSICS.md)
+- [Blender Animation & Rigging](knowledge/WEB-BLENDER-ANIMATION-RIGGING.md)
+- [Three.js AnimationMixer](knowledge/WEB-THREEJS-ANIMATION-MIXER.md)
+- [GSAP ScrollTrigger for 3D](knowledge/WEB-GSAP-SCROLLTRIGGER-3D.md)
+- [Rapier Physics](knowledge/WEB-RAPIER-PHYSICS.md)
+- [cannon-es RaycastVehicle](knowledge/WEB-CANNON-ES-VEHICLE.md)
+- [Three.js Rendering, Reflections & Motion QA](knowledge/WEB-THREEJS-RENDERING-REFLECTIONS-QA.md)
 - [Developer Tools Discovery — Round 04: 3D Modeling & Asset Creation](research/ROUND-04-3D-MODELING-ASSET-CREATION.md)
 - [Tripo Studio](knowledge/WEB-TRIPO-STUDIO.md)
 - [Meshy](knowledge/WEB-MESHY.md)
