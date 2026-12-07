@@ -36,6 +36,13 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 
 ## Start here
 - [Developer Tools Discovery — Round 01](research/ROUND-01-DEVELOPER-TOOLS.md)
+- [Developer Tools Discovery — Round 02: Advanced Frontend & Creative Development](research/ROUND-02-ADVANCED-FRONTEND-CREATIVE.md)
+- [Three.js](knowledge/WEB-THREEJS.md)
+- [GSAP](knowledge/WEB-GSAP.md)
+- [Rive](knowledge/WEB-RIVE.md)
+- [Lenis](knowledge/WEB-LENIS.md)
+- [React Bits](knowledge/WEB-REACT-BITS.md)
+- [React Three Fiber](knowledge/WEB-REACT-THREE-FIBER.md)
 - [Archify](knowledge/WEB-ARCHIFY.md)
 - [Playwright](knowledge/WEB-PLAYWRIGHT.md)
 - [Hoppscotch](knowledge/WEB-HOPPSCOTCH.md)
@@ -45,4 +52,3 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 - [Project case-study template](templates/PROJECT-CASE-STUDY.md)
 - [Tool review template](templates/TOOL-REVIEW.md)
 - [Research sources and Reddit protocol](research/SOURCES.md)
-- [Contribution guide](CONTRIBUTING.md)
