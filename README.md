@@ -35,6 +35,13 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
 ## Start here
+- [Testing Automation & CI/CD — Round 10](research/ROUND-10-TESTING-AUTOMATION-CICD.md)
+- [Web Test Strategy & Test Pyramid](knowledge/WEB-TEST-STRATEGY-TEST-PYRAMID.md)
+- [Vitest — Unit & Component Testing](knowledge/WEB-VITEST-UNIT-COMPONENT-TESTING.md)
+- [Playwright — Browser E2E & CI](knowledge/WEB-PLAYWRIGHT-E2E-CI.md)
+- [GitHub Actions — CI Architecture](knowledge/WEB-GITHUB-ACTIONS-CI-ARCHITECTURE.md)
+- [CI Security & Quality Gates](knowledge/WEB-CI-SECURITY-QUALITY-GATES.md)
+- [CI Reliability, Artifacts & Cost Control](knowledge/WEB-CI-RELIABILITY-ARTIFACTS-COST.md)
 - [Application Security & OWASP — Round 09](research/ROUND-09-APPLICATION-SECURITY-OWASP.md)
 - [OWASP Top 10:2025](knowledge/WEB-OWASP-TOP10-2025.md)
 - [XSS, CSRF, CSP & Browser Security](knowledge/WEB-XSS-CSRF-CSP-BROWSER-SECURITY.md)
