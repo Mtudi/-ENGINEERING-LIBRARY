@@ -34,6 +34,8 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
+- [Three.js Motion Systems — Time-Based & Scroll-Driven Motion](knowledge/WEB-THREEJS-MOTION-SYSTEMS.md)
+
 ## Start here
 - [Testing Automation & CI/CD — Round 10](research/ROUND-10-TESTING-AUTOMATION-CICD.md)
 - [Web Test Strategy & Test Pyramid](knowledge/WEB-TEST-STRATEGY-TEST-PYRAMID.md)
