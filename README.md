@@ -35,6 +35,13 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
 ## Start here
+- [Application Security & OWASP — Round 09](research/ROUND-09-APPLICATION-SECURITY-OWASP.md)
+- [OWASP Top 10:2025](knowledge/WEB-OWASP-TOP10-2025.md)
+- [XSS, CSRF, CSP & Browser Security](knowledge/WEB-XSS-CSRF-CSP-BROWSER-SECURITY.md)
+- [SQL Injection & Input Validation](knowledge/WEB-SQL-INJECTION-INPUT-VALIDATION.md)
+- [SSRF, IDOR & Access Control](knowledge/WEB-SSRF-ACCESS-CONTROL.md)
+- [Secrets & Supply Chain Security](knowledge/WEB-SECRETS-SUPPLY-CHAIN-SECURITY.md)
+- [Threat Modeling & Security Testing](knowledge/WEB-SECURITY-TESTING-THREAT-MODELING.md)
 - [Authentication Systems & Identity Security — Round 08](research/ROUND-08-AUTHENTICATION-IDENTITY-SECURITY.md)
 - [Authentication & Identity Fundamentals](knowledge/WEB-AUTH-IDENTITY-FUNDAMENTALS.md)
 - [Server Sessions vs JWT](knowledge/WEB-SESSION-VS-JWT.md)
