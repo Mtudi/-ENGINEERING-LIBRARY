@@ -1,2 +1,41 @@
-# -ENGINEERING-LIBRARY
-MATUDI Engineering Lab — Learn, Experiment, Build, Reuse.
+# MATUDI Engineering Library
+
+A persistent engineering knowledge base for learning, experimentation, project delivery, and reuse.
+
+**Learn → Document → Store → Reuse → Improve**
+
+## Purpose
+Capture technical knowledge discovered while building projects. Each entry should explain the problem, reasoning, implementation, limitations, evidence, and safe reuse conditions.
+
+## Workflow
+1. Before a project, search this library for relevant knowledge and patterns.
+2. During implementation, record meaningful discoveries.
+3. After validation, document exactly what was tested and what remains untested.
+4. Reuse and improve existing material; record regressions and lessons.
+
+## Structure
+- `knowledge/` — concepts, research, technical explanations
+- `patterns/` — reusable components and implementation patterns
+- `experiments/` — prototypes, comparisons, measurements
+- `projects/` — case studies, architecture decisions, post-mortems
+- `standards/` — engineering, security, accessibility, performance, QA
+- `templates/` — consistent documentation templates
+
+## Evidence labels
+- **VERIFIED** — tested or confirmed against an authoritative source, with evidence.
+- **PARTIALLY VERIFIED** — only some parts checked; remaining gaps are listed.
+- **UNVERIFIED** — proposal, hypothesis, or information not independently checked.
+
+Never claim a test, benchmark, audit, or deployment that was not performed. Keep secrets and personal data out of Git history. Respect third-party licenses and attribution.
+
+## Knowledge lifecycle
+`Proposed → Experimental → Tested → Reviewed → Reusable`
+
+Not every note must become reusable. Keep experimental knowledge clearly labelled.
+
+## Start here
+- [Taxonomy](standards/TAXONOMY.md)
+- [Quality gates](standards/QUALITY-GATES.md)
+- [Knowledge note template](templates/KNOWLEDGE-NOTE.md)
+- [Project case-study template](templates/PROJECT-CASE-STUDY.md)
+- [Contribution guide](CONTRIBUTING.md)
