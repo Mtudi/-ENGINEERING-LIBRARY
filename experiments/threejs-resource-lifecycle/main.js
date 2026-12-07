@@ -18,9 +18,21 @@ const disposeAllButton = $("#dispose-all");
 const MAX_CONSUMERS = 8;
 const MAX_EVENTS = 7;
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
+let renderer = null;
+let webglAvailable = true;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+} catch (error) {
+  webglAvailable = false;
+  const fallback = document.createElement("p");
+  fallback.className = "webgl-fallback";
+  fallback.textContent = "WebGL is unavailable in this browser or device. The interactive 3D scene is disabled; resource controls cannot run.";
+  canvas.parentElement.append(fallback);
+  setText(feedback, "WebGL unavailable: " + error.message);
+  addEvent("WEBGL UNAVAILABLE", error.message, "warning");
+}
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
@@ -206,9 +218,14 @@ function disposeAll() {
     refreshUI();
     return;
   }
-  const releasing = consumers.splice(0);
-  for (const group of releasing) releaseConsumer(group);
-  setText(feedback, `Released ${releasing.length} consumers. Shared texture disposed after final release.`);
+  let releasedCount = 0;
+  while (consumers.length) {
+    const group = consumers[0];
+    releaseConsumer(group);
+    consumers.shift();
+    releasedCount += 1;
+  }
+  setText(feedback, `Released ${releasedCount} consumers. Shared texture disposed after final release.`);
   refreshUI();
 }
 
@@ -216,7 +233,15 @@ function refreshResourceMap() {
   resourceMap.replaceChildren();
   const sharedNode = document.createElement("div");
   sharedNode.className = "resource-node resource-node--shared";
-  sharedNode.innerHTML = '<span class="node-kicker">ONE SHARED ASSET</span><strong>Texture_01</strong><span class="node-state">Managed by asset owner</span>';
+  const kicker = document.createElement("span");
+  kicker.className = "node-kicker";
+  kicker.textContent = "ONE SHARED ASSET";
+  const assetName = document.createElement("strong");
+  assetName.textContent = "Texture_01";
+  const ownerState = document.createElement("span");
+  ownerState.className = "node-state";
+  ownerState.textContent = "Managed by asset owner";
+  sharedNode.append(kicker, assetName, ownerState);
   const consumersNode = document.createElement("div");
   consumersNode.className = "consumer-nodes";
 
@@ -240,21 +265,32 @@ function refreshResourceMap() {
   resourceMap.append(sharedNode, consumersNode);
 }
 
+function refreshDiagnostics() {
+  if (!renderer) {
+    setText(geometryCount, "N/A");
+    setText(textureCount, "N/A");
+    setText(callCount, "N/A");
+    return;
+  }
+  setText(geometryCount, renderer.info.memory.geometries);
+  setText(textureCount, renderer.info.memory.textures);
+  setText(callCount, renderer.info.render.calls);
+}
+
 function refreshUI() {
   setText(payloadCount, String(consumers.length).padStart(2, "0"));
   capacityFill.style.width = `${(consumers.length / MAX_CONSUMERS) * 100}%`;
   setText(refCount, String(sharedTextureReferences).padStart(2, "0"));
-  setText(geometryCount, renderer.info.memory.geometries);
-  setText(textureCount, renderer.info.memory.textures);
-  setText(callCount, renderer.info.render.calls);
-  createOneButton.disabled = consumers.length >= MAX_CONSUMERS;
-  createFiveButton.disabled = consumers.length >= MAX_CONSUMERS;
-  disposeOneButton.disabled = consumers.length === 0;
-  disposeAllButton.disabled = consumers.length === 0;
+  refreshDiagnostics();
+  createOneButton.disabled = !webglAvailable || consumers.length >= MAX_CONSUMERS;
+  createFiveButton.disabled = !webglAvailable || consumers.length >= MAX_CONSUMERS;
+  disposeOneButton.disabled = !webglAvailable || consumers.length === 0;
+  disposeAllButton.disabled = !webglAvailable || consumers.length === 0;
   refreshResourceMap();
 }
 
 function renderFrame(time = 0) {
+  if (!renderer) return;
   if (!reducedMotion.matches) {
     for (const group of consumers) {
       group.rotation.y = time * 0.00022 * group.userData.rotationSpeed;
@@ -262,24 +298,24 @@ function renderFrame(time = 0) {
     }
   }
   renderer.render(scene, camera);
-  setText(geometryCount, renderer.info.memory.geometries);
-  setText(textureCount, renderer.info.memory.textures);
-  setText(callCount, renderer.info.render.calls);
 }
 
 function resize() {
+  if (!renderer) return;
   const width = Math.max(1, canvas.clientWidth);
   const height = Math.max(1, canvas.clientHeight);
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
   renderFrame(performance.now());
+  refreshDiagnostics();
 }
 
 const resizeObserver = new ResizeObserver(resize);
 resizeObserver.observe(canvas);
 
 function handleMotionPreferenceChange() {
+  if (!renderer) return;
   renderer.setAnimationLoop(reducedMotion.matches ? null : renderFrame);
   renderFrame();
 }
@@ -322,7 +358,7 @@ disposeAllButton.addEventListener("click", () => {
 function cleanup() {
   if (pageDisposed) return;
   pageDisposed = true;
-  renderer.setAnimationLoop(null);
+  renderer?.setAnimationLoop(null);
   resizeObserver.disconnect();
   reducedMotion.removeEventListener("change", handleMotionPreferenceChange);
   disposeAll();
@@ -331,11 +367,11 @@ function cleanup() {
   grid.geometry.dispose();
   if (Array.isArray(grid.material)) grid.material.forEach((material) => material.dispose());
   else grid.material.dispose();
-  renderer.dispose();
+  renderer?.dispose();
 }
 window.addEventListener("pagehide", cleanup, { once: true });
 
 resize();
 refreshUI();
 addEvent("SYSTEM READY", "Waiting for the first consumer. Shared texture is not allocated.", "neutral");
-if (!reducedMotion.matches) renderer.setAnimationLoop(renderFrame);
+if (renderer && !reducedMotion.matches) renderer.setAnimationLoop(renderFrame);
