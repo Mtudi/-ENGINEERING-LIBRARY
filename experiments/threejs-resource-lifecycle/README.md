@@ -42,6 +42,15 @@ After each dispose operation, the counts attributable to the generated payload s
 - Compare baseline, peak, and post-disposal renderer counters.
 - For stronger evidence, use browser performance/memory tooling and inspect repeated cycles; do not treat renderer counters as proof of physical GPU reclamation.
 
+## Validation log
+
+- **JavaScript syntax:** PASS — the retrieved `main.js` source was checked with Node.js `--check` (parser-level validation only).
+- **Code review refinement:** reduced-motion preference now disables the continuous animation loop; diagnostics update after rendered state changes rather than writing DOM values every animation frame; the media-query listener is explicitly removed during cleanup.
+- **Browser / WebGL interaction:** NOT RUN — the execution environment could not reach GitHub or the jsDelivr CDN, so the real Three.js module could not be loaded for an end-to-end run.
+- **GPU memory profiling:** NOT RUN.
+
+This is not a browser-tested or production-ready component. Complete the controlled browser procedure above before drawing conclusions about runtime resource reclamation.
+
 ## Limitations
 
 - No browser run, GPU profiling, memory snapshot, or automated test has been performed yet.
