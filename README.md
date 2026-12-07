@@ -35,6 +35,10 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
 ## Start here
+- [Developer Tools Discovery — Round 01](research/ROUND-01-DEVELOPER-TOOLS.md)
+- [Archify](knowledge/WEB-ARCHIFY.md)
+- [Playwright](knowledge/WEB-PLAYWRIGHT.md)
+- [Hoppscotch](knowledge/WEB-HOPPSCOTCH.md)
 - [Taxonomy](standards/TAXONOMY.md)
 - [Quality gates](standards/QUALITY-GATES.md)
 - [Knowledge note template](templates/KNOWLEDGE-NOTE.md)
