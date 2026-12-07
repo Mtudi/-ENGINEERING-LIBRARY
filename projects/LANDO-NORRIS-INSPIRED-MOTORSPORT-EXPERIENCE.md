@@ -1,7 +1,7 @@
 # Lando Norris-Inspired Motorsport Experience — Project Case Study
 
-- **Status:** In Progress — isolated prototype enhanced with a text-only contextual 3D guide; production build verified
-- **Evidence:** PARTIALLY VERIFIED — isolated source updates committed on `feat/lando-norris-experience`; GitHub Actions production build passed for commit `89a3e9d` (run `47783037092`), including dependency installation, Vite build, and artifact upload. Browser, device, accessibility, security, and performance validation remain unverified.
+- **Status:** In Progress — isolated prototype enhanced with a contextual 3D guide and opt-in browser voice; production build verified
+- **Evidence:** PARTIALLY VERIFIED — isolated source updates committed on `feat/lando-norris-experience`; GitHub Actions production build passed for voice-enabled commit `691dccf` (run `47783221783`), including dependency installation, Vite build, and artifact upload. Browser, device, accessibility, security, and performance validation remain unverified.
 - **Date:** 2026-12-07
 - **Repository / demo:** `Mtudi/MAT-STUDIO`, branch `feat/lando-norris-experience`, path `projects/lando-norris-experience/`. No deployed demo.
 
@@ -31,6 +31,7 @@ Build an advanced, independent motorsport storytelling experience as a learning 
 - Structured storytelling sections: Driver / Story, On Track, Helmet & Design, Beyond Racing, Gallery, Credits.
 - Responsive behavior from mobile to desktop.
 - Motion that feels controlled and comfortable, not continuously animated for decoration.
+- A contextual guide orb anchored above the 3D helmet, with project-only messages and optional user-activated speech.
 - A contextual guide orb anchored above the 3D object, with project-only messages and optional user-activated speech.
 - A usable non-WebGL fallback and a reduced-motion experience.
 
@@ -47,6 +48,7 @@ Build an advanced, independent motorsport storytelling experience as a learning 
 - [ ] Rendering pauses or reduces work when the page is hidden or the scene is static.
 - [ ] GPU resources are disposed correctly without disposing shared resources prematurely.
 - [ ] Motion respects `prefers-reduced-motion` and has a functional no-motion path.
+- [ ] Guide dialogue remains limited to project content; voice is opt-in and stopped when the document is hidden.
 - [ ] Guide dialogue remains limited to project content; voice is opt-in, muted on hidden documents, and gracefully unavailable when browser speech synthesis is unsupported.
 - [ ] Mobile performance is measured on a real target device before release.
 - [ ] Critical navigation and content remain usable without 3D or animation.
@@ -96,6 +98,8 @@ motorsport-experience/
 - **GSAP:** DOM and scene choreography; no duplicate animation systems for the same property.
 - **Rive:** optional isolated vector interaction; remove it if no clear requirement or if shipping/export terms are unsuitable.
 - **HTML/CSS:** semantic content, navigation, layout, focus states, responsive presentation, and fallbacks.
+- **Guide dialogue:** section-aware messages, timed rotation paused on hover/focus/hidden documents, and optional browser-native `SpeechSynthesis` activated by the visitor. No external voice API or key is required.
+- **3D anchor:** project a stable point above the helmet into canvas coordinates and move a zero-size DOM wrapper with `translate3d`; keep the orb's GSAP scale/fade animation on its child to avoid per-frame layout reads.
 - **Guide dialogue:** section-aware messages, a timed cycle that pauses on hover/focus/hidden documents, and optional browser-native `SpeechSynthesis` activated by the visitor. No external voice API or key is required.
 - **3D anchor:** project a stable point above the helmet into canvas coordinates and move a zero-size DOM wrapper with `translate3d`; keep the orb's GSAP scale/fade animation on its child to avoid competing transform writes and per-frame layout reads.
 - **App lifecycle:** one owner for initialization, visibility changes, reduced-motion mode, teardown, and error recovery.
@@ -219,6 +223,8 @@ After implementation and validation, extract separate library notes for:
 - GLB asset budget and mobile optimization workflow.
 - GPU resource ownership and disposal.
 - GSAP timeline cleanup and reduced-motion strategy.
+- Context-aware guide dialogue with optional speech synthesis and a user-controlled voice lifecycle.
+- Compositor-friendly DOM anchoring to a projected Three.js world point without per-frame layout measurement.
 - Context-aware guide dialogue with optional speech synthesis and a user-controlled voice lifecycle.
 - Compositor-friendly DOM anchoring to a projected Three.js world point without per-frame layout measurement.
 - ScrollTrigger mobile and resize QA.
