@@ -202,7 +202,7 @@ Reassess this matrix if accounts, analytics, APIs, uploads, payments, or backend
 
 | Gate | Status | Evidence | Remaining work |
 |---|---|---|---|
-| Debugging | Partially Verified | Dependency installation and Vite production build passed for `feat/apex-text-only-guide` in GitHub Actions run `47783826943` | Browser runtime, failure-path, and regression checks remain outstanding |
+| Debugging | Partially Verified | Dependency installation and Vite production build passed for `feat/apex-text-only-guide` in GitHub Actions run `47783966788` | Browser runtime, failure-path, and regression checks remain outstanding |
 | Code Review | Not Run | Initial source scaffold | Review module boundaries, failure paths and lifecycle cleanup |
 | Security | Not Run | No deployed system | Review dependencies, external font request, asset sources, embeds, and data flows |
 | Accessibility | Not Run | Static interface source only | Verify keyboard, focus, semantics, contrast and reduced-motion behavior in browser |
