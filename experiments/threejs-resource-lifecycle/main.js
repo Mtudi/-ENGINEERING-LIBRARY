@@ -6,6 +6,7 @@ const objectCount = document.querySelector("#object-count");
 const geometryCount = document.querySelector("#geometries");
 const textureCount = document.querySelector("#textures");
 const callCount = document.querySelector("#calls");
+const textureRefCount = document.querySelector("#texture-refs");
 
 const renderer = new THREE.WebGLRenderer({
   canvas,
@@ -36,6 +37,9 @@ scene.add(floor);
 const payloads = [];
 let nextId = 1;
 let disposed = false;
+let sharedTexture = null;
+let sharedTextureReferences = 0;
+
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function setTextIfChanged(element, value) {
@@ -47,11 +51,16 @@ function updateDiagnostics() {
   setTextIfChanged(geometryCount, renderer.info.memory.geometries);
   setTextIfChanged(textureCount, renderer.info.memory.textures);
   setTextIfChanged(callCount, renderer.info.render.calls);
+  setTextIfChanged(textureRefCount, sharedTextureReferences);
 }
 
 function updateStatus(message) {
-  setTextIfChanged(objectCount, `${payloads.length} PAYLOAD${payloads.length === 1 ? "" : "S"}`);
+  setTextIfChanged(
+    objectCount,
+    `${payloads.length} PAYLOAD${payloads.length === 1 ? "" : "S"}`,
+  );
   setTextIfChanged(feedback, message);
+  updateDiagnostics();
 }
 
 function renderFrame(time = 0) {
@@ -65,7 +74,7 @@ function renderFrame(time = 0) {
   updateDiagnostics();
 }
 
-function makeLabelTexture(id) {
+function createSharedLabelTexture() {
   const labelCanvas = document.createElement("canvas");
   labelCanvas.width = 256;
   labelCanvas.height = 256;
@@ -76,24 +85,54 @@ function makeLabelTexture(id) {
   context.lineWidth = 14;
   context.strokeRect(12, 12, 232, 232);
   context.fillStyle = "#f5f6f8";
-  context.font = "bold 78px system-ui";
+  context.font = "bold 48px system-ui";
   context.textAlign = "center";
   context.textBaseline = "middle";
-  context.fillText(String(id).padStart(2, "0"), 128, 128);
+  context.fillText("SHARED", 128, 128);
+
   const texture = new THREE.CanvasTexture(labelCanvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }
 
+// The manager owns one texture. Each payload acquires one reference.
+// The texture is disposed only after the final consumer releases it.
+function acquireSharedTexture() {
+  if (!sharedTexture) sharedTexture = createSharedLabelTexture();
+  sharedTextureReferences += 1;
+  return sharedTexture;
+}
+
+function releaseSharedTexture() {
+  if (sharedTextureReferences <= 0) {
+    throw new Error("Shared texture reference count underflow.");
+  }
+
+  sharedTextureReferences -= 1;
+  if (sharedTextureReferences === 0) {
+    sharedTexture.dispose();
+    sharedTexture = null;
+  }
+}
+
 function createPayload() {
   const id = nextId++;
   const geometry = new THREE.BoxGeometry(1.05, 1.05, 1.05);
-  const texture = makeLabelTexture(id);
-  const material = new THREE.MeshStandardMaterial({
-    map: texture,
-    roughness: 0.38,
-    metalness: 0.18,
-  });
+  const texture = acquireSharedTexture();
+  let material;
+
+  try {
+    material = new THREE.MeshStandardMaterial({
+      map: texture,
+      roughness: 0.38,
+      metalness: 0.18,
+    });
+  } catch (error) {
+    geometry.dispose();
+    releaseSharedTexture();
+    throw error;
+  }
+
   const mesh = new THREE.Mesh(geometry, material);
   const group = new THREE.Group();
   group.add(mesh);
@@ -106,15 +145,30 @@ function createPayload() {
     0,
   );
   group.userData.rotationSpeed = 0.35 + (id % 5) * 0.09;
+  group.userData.sharedTextureReference = true;
+
   scene.add(group);
   payloads.push(group);
+  return id;
+}
 
-  updateStatus(`Payload #${id} created. Geometry, material, and texture are independently owned.`);
+function createPayloads(amount) {
+  const createdIds = [];
+  for (let i = 0; i < amount; i += 1) {
+    createdIds.push(createPayload());
+  }
+
+  const message = amount === 1
+    ? `Payload #${createdIds[0]} acquired the shared texture.`
+    : `Created ${amount} payloads. All consumers share one texture.`;
+
+  updateStatus(message);
   renderFrame(performance.now());
 }
 
 function disposePayload(group) {
   scene.remove(group);
+
   group.traverse((child) => {
     if (!child.isMesh) return;
     child.geometry?.dispose();
@@ -124,13 +178,14 @@ function disposePayload(group) {
       : [child.material];
 
     for (const material of materials) {
-      if (!material) continue;
-      // Each payload owns its unique map. Shared textures need reference
-      // counting or a separate owner and must not be disposed here.
-      material.map?.dispose();
-      material.dispose();
+      if (material) material.dispose();
     }
   });
+
+  if (group.userData.sharedTextureReference) {
+    group.userData.sharedTextureReference = false;
+    releaseSharedTexture();
+  }
 }
 
 function disposeAll() {
@@ -140,7 +195,7 @@ function disposeAll() {
 
   updateStatus(
     count
-      ? `Disposed ${count} payload(s). Inspect the renderer counters after this frame.`
+      ? `Disposed ${count} payload(s). Final release disposes the shared texture.`
       : "Nothing to dispose.",
   );
   renderFrame(performance.now());
@@ -175,11 +230,11 @@ function handleMotionPreferenceChange() {
 
 reducedMotion.addEventListener("change", handleMotionPreferenceChange);
 
-document.querySelector("#create-one").addEventListener("click", createPayload);
+document.querySelector("#create-one").addEventListener("click", () => {
+  createPayloads(1);
+});
 document.querySelector("#create-five").addEventListener("click", () => {
-  for (let i = 0; i < 5; i++) createPayload();
-  updateStatus("Created five independent payloads.");
-  renderFrame(performance.now());
+  createPayloads(5);
 });
 document.querySelector("#dispose-all").addEventListener("click", disposeAll);
 
@@ -197,4 +252,4 @@ function cleanup() {
 
 window.addEventListener("pagehide", cleanup, { once: true });
 resize();
-updateStatus("Ready. Create payloads, then dispose them and observe the counters.");
+updateStatus("Ready. Create consumers and watch the shared texture reference count.");
