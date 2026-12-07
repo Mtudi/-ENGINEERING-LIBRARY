@@ -337,12 +337,24 @@ createFiveButton.addEventListener("click", () => {
   const available = MAX_CONSUMERS - consumers.length;
   const amount = Math.min(5, available);
   if (!amount) return;
+  const existingIds = new Set(consumers.map((group) => group.userData.consumerId));
+  let created = 0;
   try {
-    for (let index = 0; index < amount; index += 1) createConsumer();
-    setText(feedback, `Created ${amount} consumers. All use the same Texture_01.`);
+    for (let index = 0; index < amount; index += 1) {
+      if (createConsumer()) created += 1;
+    }
+    setText(feedback, `Created ${created} consumers. All use the same Texture_01.`);
   } catch (error) {
-    setText(feedback, `Batch stopped safely: ${error.message}`);
-    addEvent("BATCH INTERRUPTED", error.message, "warning");
+    // Roll back only consumers created by this batch; preserve earlier scene state.
+    for (let index = consumers.length - 1; index >= 0; index -= 1) {
+      const group = consumers[index];
+      if (existingIds.has(group.userData.consumerId)) continue;
+      consumers.splice(index, 1);
+      releaseConsumer(group);
+    }
+    relayoutConsumers();
+    setText(feedback, `Batch rolled back: ${error.message}`);
+    addEvent("BATCH ROLLBACK", error.message, "warning");
   }
   refreshUI();
   renderFrame(performance.now());
