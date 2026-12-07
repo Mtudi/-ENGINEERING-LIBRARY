@@ -10,6 +10,7 @@ const textureCount = $("#textures");
 const callCount = $("#calls");
 const resourceMap = $("#resource-map");
 const eventLog = $("#event-log");
+const capacityFill = $(".capacity-track i");
 const createOneButton = $("#create-one");
 const createFiveButton = $("#create-five");
 const disposeOneButton = $("#dispose-one");
@@ -241,6 +242,7 @@ function refreshResourceMap() {
 
 function refreshUI() {
   setText(payloadCount, String(consumers.length).padStart(2, "0"));
+  capacityFill.style.width = `${(consumers.length / MAX_CONSUMERS) * 100}%`;
   setText(refCount, String(sharedTextureReferences).padStart(2, "0"));
   setText(geometryCount, renderer.info.memory.geometries);
   setText(textureCount, renderer.info.memory.textures);
