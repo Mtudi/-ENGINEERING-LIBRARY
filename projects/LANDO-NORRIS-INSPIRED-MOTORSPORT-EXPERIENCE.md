@@ -1,9 +1,9 @@
 # Lando Norris-Inspired Motorsport Experience — Project Case Study
 
-- **Status:** Planning — implementation not started
-- **Evidence:** PARTIALLY VERIFIED — prior requirements and existing engineering-library references reviewed; no code, assets, runtime, or browser behavior has been tested.
+- **Status:** In Progress — isolated scaffold committed; runtime validation pending
+- **Evidence:** PARTIALLY VERIFIED — repository and project structure inspected; initial source scaffold committed on `feat/lando-norris-experience`. Static source-presence checks passed. No dependency installation, build, browser, device, accessibility, security, or performance test has been run.
 - **Date:** 2026-12-07
-- **Repository / demo:** Not created / not available
+- **Repository / demo:** `Mtudi/MAT-STUDIO`, branch `feat/lando-norris-experience`, path `projects/lando-norris-experience/`. No deployed demo.
 
 ## 1. Objective and constraints
 
@@ -154,7 +154,7 @@ Do not download or reuse random images from search results as production assets.
 
 ## 8. Problems and root causes
 
-No implementation exists yet. Record future issues here using the template:
+Initial scaffold exists. Record implementation defects and regression checks here as runtime validation begins:
 | Symptom | Root cause | Fix | Regression check |
 |---|---|---|---|
 
@@ -167,7 +167,7 @@ No implementation exists yet. Record future issues here using the template:
 - Respect reduced motion, keyboard navigation, visible focus, and readable contrast.
 - Set budgets for initial JS, model/texture payload, and scene frame time after the first baseline measurement.
 
-No performance benchmark has been run.
+No performance benchmark has been run. The rendering lifecycle and pixel-ratio cap are implementation intentions, not measured results.
 
 ## 10. MATUDI PES readiness audit
 
@@ -194,16 +194,16 @@ Reassess this matrix if accounts, analytics, APIs, uploads, payments, or backend
 
 | Gate | Status | Evidence | Remaining work |
 |---|---|---|---|
-| Debugging | Not Run | No implementation | Reproduce and regression-check runtime failures |
-| Code Review | Not Run | No source files | Review architecture and implementation |
-| Security | Not Run | No deployed system | Review dependencies, asset sources, embeds, and data flows |
-| Accessibility | Not Run | No interface | Keyboard, focus, semantics, contrast, reduced motion |
+| Debugging | Not Run | Source scaffold only | Install dependencies, build, reproduce and regression-check runtime failures |
+| Code Review | Not Run | Initial source scaffold | Review module boundaries, failure paths and lifecycle cleanup |
+| Security | Not Run | No deployed system | Review dependencies, external font request, asset sources, embeds, and data flows |
+| Accessibility | Not Run | Static interface source only | Verify keyboard, focus, semantics, contrast and reduced-motion behavior in browser |
 | Browser / E2E | Not Run | No running build | Test critical flows on target browsers and mobile devices |
 
 ## 12. Known limitations and untested areas
 
-- No project repository or source implementation has been created.
-- No visual prototype, 3D asset, or Rive file exists.
+- The isolated source scaffold exists, but dependency installation and production build have not yet been validated.
+- The current visual is a procedural geometric helmet-inspired study, not a production-quality 3D model. No Rive file exists.
 - The proposed palette, layout, and section sequence are not user-tested.
 - Dependency versions and current licenses must be checked at implementation time.
 - No build, browser test, accessibility audit, security review, or performance measurement has been run.
