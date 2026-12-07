@@ -1,9 +1,9 @@
 # Lando Norris-Inspired Motorsport Experience — Project Case Study
 
 - **Status:** In Progress — isolated prototype enhanced with a contextual 3D guide and opt-in browser voice; production build verified
-- **Evidence:** PARTIALLY VERIFIED — isolated source updates committed on `feat/lando-norris-experience`; GitHub Actions production build passed for voice-enabled commit `691dccf` (run `47783221783`), including dependency installation, Vite build, and artifact upload. Browser, device, accessibility, security, and performance validation remain unverified.
+- **Evidence:** PARTIALLY VERIFIED — isolated source updates committed on `feat/apex-text-only-guide`; GitHub Actions production build passed for voice-enabled commit `691dccf` (run `47783221783`), including dependency installation, Vite build, and artifact upload. Browser, device, accessibility, security, and performance validation remain unverified.
 - **Date:** 2026-12-07
-- **Repository / demo:** `Mtudi/MAT-STUDIO`, branch `feat/lando-norris-experience`, path `projects/lando-norris-experience/`. No deployed demo.
+- **Repository / demo:** `Mtudi/MAT-STUDIO`, branch `feat/apex-text-only-guide`, path `projects/lando-norris-experience/`. No deployed demo.
 
 ## 1. Objective and constraints
 
