@@ -1,0 +1,82 @@
+name: Engineering Library Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engineering-library-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-checks:
+    name: Static validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check experiment JavaScript syntax
+        run: |
+          cp experiments/threejs-resource-lifecycle/main.js /tmp/main.mjs
+          node --check /tmp/main.mjs
+
+      - name: Validate HTML parsing
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class StrictEnoughParser(HTMLParser):
+              def error(self, message):
+                  raise RuntimeError(message)
+
+          path = Path("experiments/threejs-resource-lifecycle/index.html")
+          parser = StrictEnoughParser(convert_charrefs=True)
+          parser.feed(path.read_text(encoding="utf-8"))
+          parser.close()
+          print(f"HTML parser accepted: {path}")
+          PY
+
+      - name: Check CSS delimiter balance
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          css = Path("experiments/threejs-resource-lifecycle/style.css").read_text(encoding="utf-8")
+          pairs = {"{": "}", "(": ")"}
+          stack = []
+          quote = None
+          escaped = False
+          for index, char in enumerate(css):
+              if quote:
+                  if escaped:
+                      escaped = False
+                  elif char == "\\":
+                      escaped = True
+                  elif char == quote:
+                      quote = None
+                  continue
+              if char in ("'", '"'):
+                  quote = char
+              elif char in pairs:
+                  stack.append((pairs[char], index))
+              elif char in "})":
+                  if not stack or stack[-1][0] != char:
+                      raise SystemExit(f"Unbalanced CSS delimiter at offset {index}")
+                  stack.pop()
+          if quote or stack:
+              raise SystemExit("Unclosed CSS quote or delimiter")
+          print("CSS delimiters balanced")
+          PY
