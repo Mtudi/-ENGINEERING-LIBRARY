@@ -57,3 +57,10 @@ No implementation, browser profiling, Lighthouse run, device test, or E2E test h
 ## Next milestone
 
 Choose the visual direction and first 3D hero subject, then create the foundation without touching the original reference site.
+
+
+## First engineering knowledge entry
+
+- [Three.js Resource Lifecycle and GPU Disposal](../../knowledge/WEB-threejs-resource-lifecycle.md)
+- **Evidence:** official documentation reviewed; no project implementation or runtime profiling yet.
+- **Learning objective:** implement explicit scene ownership and cleanup before adding complex 3D interactions.
