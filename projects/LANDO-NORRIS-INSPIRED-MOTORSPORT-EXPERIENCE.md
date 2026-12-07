@@ -1,7 +1,7 @@
 # Lando Norris-Inspired Motorsport Experience — Project Case Study
 
-- **Status:** In Progress — isolated prototype enhanced with a text-only contextual 3D guide; latest build verification pending
-- **Evidence:** PARTIALLY VERIFIED — isolated source updates committed on `feat/lando-norris-experience`; static source and integration checks reviewed. The latest CI build is pending/cancelled during rapid branch updates. No successful build for the final text-only revision, browser, device, accessibility, security, or performance test is claimed.
+- **Status:** In Progress — isolated prototype enhanced with a text-only contextual 3D guide; production build verified
+- **Evidence:** PARTIALLY VERIFIED — isolated source updates committed on `feat/lando-norris-experience`; GitHub Actions production build passed for commit `89a3e9d` (run `47783037092`), including dependency installation, Vite build, and artifact upload. Browser, device, accessibility, security, and performance validation remain unverified.
 - **Date:** 2026-12-07
 - **Repository / demo:** `Mtudi/MAT-STUDIO`, branch `feat/lando-norris-experience`, path `projects/lando-norris-experience/`. No deployed demo.
 
@@ -198,7 +198,7 @@ Reassess this matrix if accounts, analytics, APIs, uploads, payments, or backend
 
 | Gate | Status | Evidence | Remaining work |
 |---|---|---|---|
-| Debugging | Not Run | Source scaffold only | Install dependencies, build, reproduce and regression-check runtime failures |
+| Debugging | Partially Verified | Dependency installation and Vite production build passed in GitHub Actions | Browser runtime, failure-path, and regression checks remain outstanding |
 | Code Review | Not Run | Initial source scaffold | Review module boundaries, failure paths and lifecycle cleanup |
 | Security | Not Run | No deployed system | Review dependencies, external font request, asset sources, embeds, and data flows |
 | Accessibility | Not Run | Static interface source only | Verify keyboard, focus, semantics, contrast and reduced-motion behavior in browser |
@@ -206,7 +206,7 @@ Reassess this matrix if accounts, analytics, APIs, uploads, payments, or backend
 
 ## 12. Known limitations and untested areas
 
-- The isolated source scaffold exists, but dependency installation and production build have not yet been validated.
+- Dependency installation and the Vite production build passed in GitHub Actions for the text-only guide revision; browser/runtime validation is still outstanding.
 - The current visual is a procedural geometric helmet-inspired study, not a production-quality 3D model. No Rive file exists.
 - The proposed palette, layout, and section sequence are not user-tested.
 - Dependency versions and current licenses must be checked at implementation time.
