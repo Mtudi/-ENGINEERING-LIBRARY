@@ -54,8 +54,8 @@
 - No FPS, GPU time, memory snapshot, or mobile thermal measurement recorded.
 
 ## Validation status
-- Static source review: initial review completed.
-- JavaScript parser check: pending.
+- Static source review: completed; automated source assertions passed for five modes, delta-time update, no per-frame resource allocation, event-driven scroll mode, reduced-motion handling, responsive camera framing, and teardown.
+- JavaScript parser check: pending; no local Node/browser execution was available in this pass.
 - Browser / WebGL / E2E: NOT RUN.
 - Accessibility: native buttons, range input, pressed states, and live status are present; keyboard and screen-reader behavior need verification.
 - Performance: NOT MEASURED.
