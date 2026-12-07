@@ -1,7 +1,7 @@
 # Lando Norris-Inspired Motorsport Experience — Project Case Study
 
-- **Status:** In Progress — isolated scaffold committed; runtime validation pending
-- **Evidence:** PARTIALLY VERIFIED — repository and project structure inspected; initial source scaffold committed on `feat/lando-norris-experience`. Static source-presence checks passed. No dependency installation, build, browser, device, accessibility, security, or performance test has been run.
+- **Status:** In Progress — isolated prototype enhanced with a text-only contextual 3D guide; latest build verification pending
+- **Evidence:** PARTIALLY VERIFIED — isolated source updates committed on `feat/lando-norris-experience`; static source and integration checks reviewed. The latest CI build is pending/cancelled during rapid branch updates. No successful build for the final text-only revision, browser, device, accessibility, security, or performance test is claimed.
 - **Date:** 2026-12-07
 - **Repository / demo:** `Mtudi/MAT-STUDIO`, branch `feat/lando-norris-experience`, path `projects/lando-norris-experience/`. No deployed demo.
 
@@ -220,3 +220,29 @@ After implementation and validation, extract separate library notes for:
 - Evidence-based mobile profiling for 3D scenes.
 
 Only promote a pattern to **Reusable** after its assumptions, limitations, and validation evidence are documented.
+
+
+## 14. Implemented APEX character guide — 2026-12-07
+
+The initial helmet form has been extended into a restrained **Living Guide** interaction. This is a UI/3D engineering pattern, not a conversational AI agent.
+
+### Interaction architecture
+- A circular HTML button is positioned from a 3D anchor point projected through the active Three.js camera into canvas-local screen coordinates.
+- The dialogue remains HTML/CSS rather than being rendered inside WebGL. This keeps text selectable, accessible to assistive technology, and independent of the GPU render pipeline.
+- A dedicated dialogue module selects short, authored messages for the hero, project, manifesto, and closing sections using IntersectionObserver.
+- Messages advance automatically about every 10.5 seconds and advance immediately on click.
+- Hover and keyboard focus pause the automatic cycle; document visibility pauses it when the page is backgrounded.
+- GSAP handles the short message crossfade. The module owns and disposes its observers, listeners, timer, and active tweens.
+- The 3D object uses a nested character group for subtle mouse response, separate from the parent group's idle rotation.
+- Reduced-motion mode disables continuous and pointer-driven character motion and removes dialogue transition animation.
+
+### Deliberate scope boundary
+- Text only. No speech synthesis, voice control, audio playback, chatbot, external API, or off-topic dialogue.
+- Dialogue is authored specifically about APEX / 04 and its design/engineering content.
+- The guide remains attached to the hero 3D object; it is not a persistent floating assistant across every page section.
+
+### Reusable pattern
+**3D-to-DOM anchor + contextual microcopy:** keep the visual subject in Three.js, project a stable world-space anchor into the DOM, and keep interaction text in accessible HTML. This separates GPU rendering from content, allows keyboard interaction, and avoids implementing speech or a backend conversation system.
+
+### Validation status
+Source-level integration has been reviewed. A successful production build for the final text-only commit and all browser/mobile/E2E, accessibility, security, and real-device performance checks remain unverified. Do not promote this pattern to production-ready until those gates have evidence.
