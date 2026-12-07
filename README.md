@@ -35,6 +35,7 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
 ## Start here
+- [Design Identity & Smoothness Standard](standards/DESIGN-IDENTITY-AND-SMOOTHNESS.md)
 - [Developer Tools Discovery — Round 06: Frontend Architecture & Performance](research/ROUND-06-FRONTEND-ARCHITECTURE-PERFORMANCE.md)
 - [Frontend Module Architecture](knowledge/WEB-FRONTEND-MODULE-ARCHITECTURE.md)
 - [Native JavaScript Modules vs Framework](knowledge/WEB-NATIVE-JS-VS-FRAMEWORK.md)
