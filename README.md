@@ -34,7 +34,6 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
-- [Three.js Motion Systems — Time-Based & Scroll-Driven Motion](knowledge/WEB-THREEJS-MOTION-SYSTEMS.md)
 
 ## Start here
 - [Advanced 3D Engineering & Real-Time Graphics — Round 14](research/ROUND-14-ADVANCED-3D-ENGINEERING-REALTIME-GRAPHICS.md)
