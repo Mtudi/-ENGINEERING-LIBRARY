@@ -36,6 +36,7 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 
 ## Start here
 - [Design Identity & Smoothness Standard](standards/DESIGN-IDENTITY-AND-SMOOTHNESS.md)
+- [Lando Norris-Inspired Motorsport Experience — Project Case Study](projects/LANDO-NORRIS-INSPIRED-MOTORSPORT-EXPERIENCE.md)
 - [Backend, APIs & Database Architecture — Round 07](research/ROUND-07-BACKEND-API-DATABASE-ARCHITECTURE.md)
 - [REST API Design](knowledge/WEB-REST-API-DESIGN.md)
 - [PostgreSQL Schema Design & Indexing](knowledge/WEB-POSTGRES-SCHEMA-INDEXING.md)
