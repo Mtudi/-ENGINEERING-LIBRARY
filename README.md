@@ -36,6 +36,14 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 
 
 ## Start here
+- [Advanced Animation & Motion Engineering — Round 15](research/ROUND-15-ADVANCED-ANIMATION-MOTION-ENGINEERING.md)
+- [Motion System Architecture](knowledge/WEB-MOTION-SYSTEM-ARCHITECTURE.md)
+- [GSAP Timelines & ScrollTrigger Patterns](knowledge/WEB-GSAP-TIMELINES-SCROLLTRIGGER-PATTERNS.md)
+- [Spring Physics for UI & Motion](knowledge/WEB-SPRING-PHYSICS-MOTION.md)
+- [Rive Interactive Animation & State Machines](knowledge/WEB-RIVE-INTERACTIVE-STATE-MACHINES.md)
+- [3D Camera Choreography & Animation](knowledge/WEB-3D-CAMERA-CHOREOGRAPHY-ANIMATION.md)
+- [Animation Frame Pacing & Accessibility](knowledge/WEB-ANIMATION-FRAME-PACING-ACCESSIBILITY.md)
+- [Motion System Review Checklist](templates/MOTION-SYSTEM-REVIEW-CHECKLIST.md)
 - [Advanced 3D Engineering & Real-Time Graphics — Round 14](research/ROUND-14-ADVANCED-3D-ENGINEERING-REALTIME-GRAPHICS.md)
 - [WebGL vs WebGPU — Renderer Selection](knowledge/WEB-WEBGL-WEBGPU-RENDERER-CHOICE.md)
 - [Shader Fundamentals — GLSL, ShaderMaterial & TSL](knowledge/WEB-SHADERS-GLSL-TSL-FUNDAMENTALS.md)
