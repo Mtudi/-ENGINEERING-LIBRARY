@@ -37,6 +37,14 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 - [Three.js Motion Systems — Time-Based & Scroll-Driven Motion](knowledge/WEB-THREEJS-MOTION-SYSTEMS.md)
 
 ## Start here
+- [Advanced 3D Engineering & Real-Time Graphics — Round 14](research/ROUND-14-ADVANCED-3D-ENGINEERING-REALTIME-GRAPHICS.md)
+- [WebGL vs WebGPU — Renderer Selection](knowledge/WEB-WEBGL-WEBGPU-RENDERER-CHOICE.md)
+- [Shader Fundamentals — GLSL, ShaderMaterial & TSL](knowledge/WEB-SHADERS-GLSL-TSL-FUNDAMENTALS.md)
+- [PBR, Lighting & Color Management](knowledge/WEB-PBR-LIGHTING-COLOR-MANAGEMENT.md)
+- [Real-Time Rendering Pipeline & Post-Processing](knowledge/WEB-REALTIME-RENDERING-POSTPROCESSING.md)
+- [GPU Compute, Particles & Simulation](knowledge/WEB-GPU-COMPUTE-PARTICLES-SIMULATION.md)
+- [3D Mathematics — Transforms, Camera & Coordinate Spaces](knowledge/WEB-3D-MATH-TRANSFORMS-CAMERA-SPACES.md)
+- [Real-Time 3D Engineering QA Checklist](templates/REALTIME-3D-ENGINEERING-QA.md)
 - [Advanced Performance Engineering — Round 13](research/ROUND-13-ADVANCED-PERFORMANCE-ENGINEERING.md)
 - [Performance Measurement & Profiling](knowledge/WEB-PERFORMANCE-MEASUREMENT-PROFILING.md)
 - [CPU & Main-Thread JavaScript Performance](knowledge/WEB-CPU-MAIN-THREAD-JAVASCRIPT.md)
