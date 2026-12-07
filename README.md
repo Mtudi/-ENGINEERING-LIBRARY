@@ -35,6 +35,13 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
 ## Start here
+- [Developer Tools Discovery — Round 06: Frontend Architecture & Performance](research/ROUND-06-FRONTEND-ARCHITECTURE-PERFORMANCE.md)
+- [Frontend Module Architecture](knowledge/WEB-FRONTEND-MODULE-ARCHITECTURE.md)
+- [Native JavaScript Modules vs Framework](knowledge/WEB-NATIVE-JS-VS-FRAMEWORK.md)
+- [Frontend State Management](knowledge/WEB-FRONTEND-STATE-MANAGEMENT.md)
+- [Vite Build Strategy & Code Splitting](knowledge/WEB-VITE-BUILD-CODE-SPLITTING.md)
+- [Core Web Vitals & Performance](knowledge/WEB-CORE-WEB-VITALS-PERFORMANCE.md)
+- [Frontend Performance & Architecture QA](knowledge/WEB-FRONTEND-PERFORMANCE-QA.md)
 - [Developer Tools Discovery — Round 05: 3D Animation & Physics](research/ROUND-05-3D-ANIMATION-PHYSICS.md)
 - [Blender Animation & Rigging](knowledge/WEB-BLENDER-ANIMATION-RIGGING.md)
 - [Three.js AnimationMixer](knowledge/WEB-THREEJS-ANIMATION-MIXER.md)
