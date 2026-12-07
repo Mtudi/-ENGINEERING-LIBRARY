@@ -31,6 +31,7 @@ Build an advanced, independent motorsport storytelling experience as a learning 
 - Structured storytelling sections: Driver / Story, On Track, Helmet & Design, Beyond Racing, Gallery, Credits.
 - Responsive behavior from mobile to desktop.
 - Motion that feels controlled and comfortable, not continuously animated for decoration.
+- A contextual guide orb anchored above the 3D object, with project-only messages and optional user-activated speech.
 - A usable non-WebGL fallback and a reduced-motion experience.
 
 ### Learning outcomes
@@ -46,6 +47,7 @@ Build an advanced, independent motorsport storytelling experience as a learning 
 - [ ] Rendering pauses or reduces work when the page is hidden or the scene is static.
 - [ ] GPU resources are disposed correctly without disposing shared resources prematurely.
 - [ ] Motion respects `prefers-reduced-motion` and has a functional no-motion path.
+- [ ] Guide dialogue remains limited to project content; voice is opt-in, muted on hidden documents, and gracefully unavailable when browser speech synthesis is unsupported.
 - [ ] Mobile performance is measured on a real target device before release.
 - [ ] Critical navigation and content remain usable without 3D or animation.
 - [ ] Five MATUDI PES QA gates have evidence recorded before any production claim.
@@ -94,6 +96,8 @@ motorsport-experience/
 - **GSAP:** DOM and scene choreography; no duplicate animation systems for the same property.
 - **Rive:** optional isolated vector interaction; remove it if no clear requirement or if shipping/export terms are unsuitable.
 - **HTML/CSS:** semantic content, navigation, layout, focus states, responsive presentation, and fallbacks.
+- **Guide dialogue:** section-aware messages, a timed cycle that pauses on hover/focus/hidden documents, and optional browser-native `SpeechSynthesis` activated by the visitor. No external voice API or key is required.
+- **3D anchor:** project a stable point above the helmet into canvas coordinates and move a zero-size DOM wrapper with `translate3d`; keep the orb's GSAP scale/fade animation on its child to avoid competing transform writes and per-frame layout reads.
 - **App lifecycle:** one owner for initialization, visibility changes, reduced-motion mode, teardown, and error recovery.
 
 ### Rendering strategy
@@ -215,6 +219,8 @@ After implementation and validation, extract separate library notes for:
 - GLB asset budget and mobile optimization workflow.
 - GPU resource ownership and disposal.
 - GSAP timeline cleanup and reduced-motion strategy.
+- Context-aware guide dialogue with optional speech synthesis and a user-controlled voice lifecycle.
+- Compositor-friendly DOM anchoring to a projected Three.js world point without per-frame layout measurement.
 - ScrollTrigger mobile and resize QA.
 - WebGL fallback and context-loss recovery.
 - Evidence-based mobile profiling for 3D scenes.
