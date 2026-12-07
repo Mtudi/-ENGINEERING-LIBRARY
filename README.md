@@ -37,6 +37,14 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 - [Three.js Motion Systems — Time-Based & Scroll-Driven Motion](knowledge/WEB-THREEJS-MOTION-SYSTEMS.md)
 
 ## Start here
+- [Advanced Engineering Patterns — Round 12](research/ROUND-12-ADVANCED-ENGINEERING-PATTERNS.md)
+- [Software Architecture Patterns](knowledge/WEB-ARCHITECTURE-PATTERNS.md)
+- [Practical Design Patterns](knowledge/WEB-DESIGN-PATTERNS-PRACTICAL.md)
+- [Reusable Components & Abstraction Boundaries](knowledge/WEB-REUSABLE-COMPONENTS-ABSTRACTIONS.md)
+- [Dependency Inversion & Modularity](knowledge/WEB-DEPENDENCY-INVERSION-MODULARITY.md)
+- [Error Handling & Resilience Patterns](knowledge/WEB-ERROR-RESILIENCE-PATTERNS.md)
+- [Technical Debt & Safe Refactoring](knowledge/WEB-TECHNICAL-DEBT-REFACTORING.md)
+- [Architecture Decision Record Template](templates/ARCHITECTURE-DECISION-RECORD.md)
 - [Deployment & Infrastructure — Round 11](research/ROUND-11-DEPLOYMENT-INFRASTRUCTURE.md)
 - [Hosting Architecture & Provider Selection](knowledge/WEB-HOSTING-ARCHITECTURE.md)
 - [Docker & Container Deployment](knowledge/WEB-DOCKER-CONTAINERS.md)
