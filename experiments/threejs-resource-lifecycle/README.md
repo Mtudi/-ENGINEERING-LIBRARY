@@ -12,6 +12,11 @@
 - Added a live ownership map and event trace for Acquire / Release / final Dispose.
 - Added individual release and release-all operations.
 - Added transaction-style rollback for failures during consumer creation.
+- Added a graceful WebGL-construction fallback that disables unavailable 3D controls.
+- Changed the batch action label to accurately state that it creates up to five consumers.
+- Removed the static `innerHTML` sink from the ownership map and build its nodes with DOM APIs.
+- Changed release-all to remove each consumer only after its release succeeds.
+- Moved renderer diagnostics refresh out of the animation frame loop.
 - Added per-consumer idempotency guard so one lease cannot be released twice.
 - Kept geometry and material consumer-owned; the shared texture remains manager-owned.
 - Preserved reduced-motion support, ResizeObserver cleanup, and renderer teardown.
@@ -45,9 +50,9 @@ The expected values are hypotheses derived from the code path, not measured brow
 
 ## Validation status
 
-- **Static source review:** performed.
+- **Static source review:** performed; QA fixes committed.
 - **JavaScript parser check:** pending.
-- **Browser / WebGL:** NOT RUN.
+- **Browser / WebGL:** NOT RUN; the fallback path is source-reviewed but not exercised.
 - **Performance profiling:** NOT RUN.
 - **Accessibility audit:** NOT RUN; native buttons, visible focus, and live status/event regions are present but require verification.
 
