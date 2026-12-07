@@ -37,6 +37,14 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 - [Three.js Motion Systems — Time-Based & Scroll-Driven Motion](knowledge/WEB-THREEJS-MOTION-SYSTEMS.md)
 
 ## Start here
+- [Deployment & Infrastructure — Round 11](research/ROUND-11-DEPLOYMENT-INFRASTRUCTURE.md)
+- [Hosting Architecture & Provider Selection](knowledge/WEB-HOSTING-ARCHITECTURE.md)
+- [Docker & Container Deployment](knowledge/WEB-DOCKER-CONTAINERS.md)
+- [CDN, DNS, HTTPS & Cache Strategy](knowledge/WEB-CDN-DNS-TLS.md)
+- [Observability, Monitoring & Alerting](knowledge/WEB-OBSERVABILITY-MONITORING.md)
+- [Backup, Disaster Recovery & Restore Testing](knowledge/WEB-BACKUP-DR-RECOVERY.md)
+- [Deployment, Release Management & Rollback](knowledge/WEB-DEPLOYMENT-RELEASE-ROLLBACK.md)
+- [Infrastructure Readiness Checklist](templates/INFRASTRUCTURE-READINESS-CHECKLIST.md)
 - [Testing Automation & CI/CD — Round 10](research/ROUND-10-TESTING-AUTOMATION-CICD.md)
 - [Web Test Strategy & Test Pyramid](knowledge/WEB-TEST-STRATEGY-TEST-PYRAMID.md)
 - [Vitest — Unit & Component Testing](knowledge/WEB-VITEST-UNIT-COMPONENT-TESTING.md)
