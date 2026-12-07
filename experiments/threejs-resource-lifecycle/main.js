@@ -13,7 +13,6 @@ const renderer = new THREE.WebGLRenderer({
   alpha: true,
 });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
@@ -37,6 +36,34 @@ scene.add(floor);
 const payloads = [];
 let nextId = 1;
 let disposed = false;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function setTextIfChanged(element, value) {
+  const next = String(value);
+  if (element.textContent !== next) element.textContent = next;
+}
+
+function updateDiagnostics() {
+  setTextIfChanged(geometryCount, renderer.info.memory.geometries);
+  setTextIfChanged(textureCount, renderer.info.memory.textures);
+  setTextIfChanged(callCount, renderer.info.render.calls);
+}
+
+function updateStatus(message) {
+  setTextIfChanged(objectCount, `${payloads.length} PAYLOAD${payloads.length === 1 ? "" : "S"}`);
+  setTextIfChanged(feedback, message);
+}
+
+function renderFrame(time = 0) {
+  if (!reducedMotion.matches) {
+    for (const group of payloads) {
+      group.rotation.y = time * 0.00025 * group.userData.rotationSpeed;
+      group.rotation.x = Math.sin(time * 0.00018) * 0.12;
+    }
+  }
+  renderer.render(scene, camera);
+  updateDiagnostics();
+}
 
 function makeLabelTexture(id) {
   const labelCanvas = document.createElement("canvas");
@@ -79,10 +106,11 @@ function createPayload() {
     0,
   );
   group.userData.rotationSpeed = 0.35 + (id % 5) * 0.09;
-  group.userData.resources = { geometry, material, texture };
   scene.add(group);
   payloads.push(group);
-  updateUI(`Payload #${id} created. Its geometry, material, and texture are independently owned.`);
+
+  updateStatus(`Payload #${id} created. Geometry, material, and texture are independently owned.`);
+  renderFrame(performance.now());
 }
 
 function disposePayload(group) {
@@ -97,8 +125,8 @@ function disposePayload(group) {
 
     for (const material of materials) {
       if (!material) continue;
-      // This lab creates one unique map per payload. Shared textures need
-      // reference counting or a separate owner and must not be disposed here.
+      // Each payload owns its unique map. Shared textures need reference
+      // counting or a separate owner and must not be disposed here.
       material.map?.dispose();
       material.dispose();
     }
@@ -109,15 +137,13 @@ function disposeAll() {
   const count = payloads.length;
   for (const group of payloads) disposePayload(group);
   payloads.length = 0;
-  updateUI(count ? `Disposed ${count} payload(s). Renderer counters may update after the next render.` : "Nothing to dispose.");
-}
 
-function updateUI(message) {
-  objectCount.textContent = `${payloads.length} PAYLOAD${payloads.length === 1 ? "" : "S"}`;
-  feedback.textContent = message;
-  geometryCount.textContent = renderer.info.memory.geometries;
-  textureCount.textContent = renderer.info.memory.textures;
-  callCount.textContent = renderer.info.render.calls;
+  updateStatus(
+    count
+      ? `Disposed ${count} payload(s). Inspect the renderer counters after this frame.`
+      : "Nothing to dispose.",
+  );
+  renderFrame(performance.now());
 }
 
 function resize() {
@@ -126,36 +152,47 @@ function resize() {
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
+  renderFrame(performance.now());
 }
 
 const resizeObserver = new ResizeObserver(resize);
 resizeObserver.observe(canvas);
 
-renderer.setAnimationLoop((time) => {
-  for (const group of payloads) {
-    group.rotation.y = time * 0.00025 * group.userData.rotationSpeed;
-    group.rotation.x = Math.sin(time * 0.00018) * 0.12;
+if (!reducedMotion.matches) {
+  renderer.setAnimationLoop(renderFrame);
+} else {
+  renderFrame();
+}
+
+reducedMotion.addEventListener("change", () => {
+  if (reducedMotion.matches) {
+    renderer.setAnimationLoop(null);
+    renderFrame();
+  } else {
+    renderer.setAnimationLoop(renderFrame);
   }
-  renderer.render(scene, camera);
-  updateUI(feedback.textContent);
 });
 
 document.querySelector("#create-one").addEventListener("click", createPayload);
 document.querySelector("#create-five").addEventListener("click", () => {
   for (let i = 0; i < 5; i++) createPayload();
-  feedback.textContent = "Created five independent payloads.";
+  updateStatus("Created five independent payloads.");
+  renderFrame(performance.now());
 });
 document.querySelector("#dispose-all").addEventListener("click", disposeAll);
 
-window.addEventListener("beforeunload", () => {
+function cleanup() {
   if (disposed) return;
   disposed = true;
   renderer.setAnimationLoop(null);
   resizeObserver.disconnect();
+  reducedMotion.removeEventListener("change", renderFrame);
   disposeAll();
   floor.geometry.dispose();
   floor.material.dispose();
   renderer.dispose();
-});
+}
+
+window.addEventListener("pagehide", cleanup, { once: true });
 resize();
-updateUI("Ready. Create payloads, then dispose them and observe the counters.");
+updateStatus("Ready. Create payloads, then dispose them and observe the counters.");
