@@ -36,6 +36,14 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 
 ## Start here
 - [Design Identity & Smoothness Standard](standards/DESIGN-IDENTITY-AND-SMOOTHNESS.md)
+- [Backend, APIs & Database Architecture — Round 07](research/ROUND-07-BACKEND-API-DATABASE-ARCHITECTURE.md)
+- [REST API Design](knowledge/WEB-REST-API-DESIGN.md)
+- [PostgreSQL Schema Design & Indexing](knowledge/WEB-POSTGRES-SCHEMA-INDEXING.md)
+- [Supabase Architecture & Security Boundaries](knowledge/WEB-SUPABASE-ARCHITECTURE.md)
+- [Authentication, Authorization & RLS](knowledge/WEB-AUTH-AUTHORIZATION-RLS.md)
+- [API Security & Rate Limiting](knowledge/WEB-API-SECURITY-RATE-LIMITING.md)
+- [API Caching & Error Handling](knowledge/WEB-API-CACHING-ERRORS.md)
+- [Database Migrations & Backend QA](knowledge/WEB-DATABASE-MIGRATIONS-QA.md)
 - [Developer Tools Discovery — Round 06: Frontend Architecture & Performance](research/ROUND-06-FRONTEND-ARCHITECTURE-PERFORMANCE.md)
 - [Frontend Module Architecture](knowledge/WEB-FRONTEND-MODULE-ARCHITECTURE.md)
 - [Native JavaScript Modules vs Framework](knowledge/WEB-NATIVE-JS-VS-FRAMEWORK.md)
