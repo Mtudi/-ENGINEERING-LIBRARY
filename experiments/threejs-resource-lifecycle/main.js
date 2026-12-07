@@ -318,6 +318,7 @@ function handleMotionPreferenceChange() {
   if (!renderer) return;
   renderer.setAnimationLoop(reducedMotion.matches ? null : renderFrame);
   renderFrame();
+  refreshDiagnostics();
 }
 reducedMotion.addEventListener("change", handleMotionPreferenceChange);
 
@@ -329,6 +330,7 @@ createOneButton.addEventListener("click", () => {
     refreshUI();
   }
   renderFrame(performance.now());
+  refreshDiagnostics();
 });
 
 createFiveButton.addEventListener("click", () => {
@@ -344,15 +346,18 @@ createFiveButton.addEventListener("click", () => {
   }
   refreshUI();
   renderFrame(performance.now());
+  refreshDiagnostics();
 });
 
 disposeOneButton.addEventListener("click", () => {
   disposeOne();
   renderFrame(performance.now());
+  refreshDiagnostics();
 });
 disposeAllButton.addEventListener("click", () => {
   disposeAll();
   renderFrame(performance.now());
+  refreshDiagnostics();
 });
 
 function cleanup() {
