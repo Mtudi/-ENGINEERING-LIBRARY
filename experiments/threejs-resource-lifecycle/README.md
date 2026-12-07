@@ -11,7 +11,7 @@
 - Added a bounded scene (maximum eight consumers) so the 3D layout remains legible.
 - Added a live ownership map and event trace for Acquire / Release / final Dispose.
 - Added individual release and release-all operations.
-- Added transaction-style rollback for failures during consumer creation.
+- Added per-consumer creation rollback and batch rollback that preserves pre-existing consumers.
 - Added a graceful WebGL-construction fallback that disables unavailable 3D controls.
 - Changed the batch action label to accurately state that it creates up to five consumers.
 - Removed the static `innerHTML` sink from the ownership map and build its nodes with DOM APIs.
@@ -38,7 +38,7 @@
 5. Create a new consumer; refs should return to 1 with a newly allocated texture.
 6. Repeat at least ten cycles and compare renderer counters after each cycle.
 
-The expected values are hypotheses derived from the code path, not measured browser results.
+The expected values are hypotheses derived from the code path, not measured browser results. Batch rollback is source-level implemented but still requires an injected-failure browser test.
 
 ## Known limitations
 
