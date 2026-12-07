@@ -164,14 +164,16 @@ if (!reducedMotion.matches) {
   renderFrame();
 }
 
-reducedMotion.addEventListener("change", () => {
+function handleMotionPreferenceChange() {
   if (reducedMotion.matches) {
     renderer.setAnimationLoop(null);
     renderFrame();
   } else {
     renderer.setAnimationLoop(renderFrame);
   }
-});
+}
+
+reducedMotion.addEventListener("change", handleMotionPreferenceChange);
 
 document.querySelector("#create-one").addEventListener("click", createPayload);
 document.querySelector("#create-five").addEventListener("click", () => {
@@ -186,7 +188,7 @@ function cleanup() {
   disposed = true;
   renderer.setAnimationLoop(null);
   resizeObserver.disconnect();
-  reducedMotion.removeEventListener("change", renderFrame);
+  reducedMotion.removeEventListener("change", handleMotionPreferenceChange);
   disposeAll();
   floor.geometry.dispose();
   floor.material.dispose();
