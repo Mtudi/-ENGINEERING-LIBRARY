@@ -35,6 +35,11 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
 ## Start here
+- [Developer Tools Discovery — Round 04: 3D Modeling & Asset Creation](research/ROUND-04-3D-MODELING-ASSET-CREATION.md)
+- [Tripo Studio](knowledge/WEB-TRIPO-STUDIO.md)
+- [Meshy](knowledge/WEB-MESHY.md)
+- [Sketchfab asset discovery and licensing](knowledge/WEB-SKETCHFAB-ASSET-LIBRARY.md)
+- [Poly Haven CC0 assets](knowledge/WEB-POLY-HAVEN.md)
 - [Developer Tools Discovery — Round 03: 3D Assets & Optimization](research/ROUND-03-3D-ASSETS-OPTIMIZATION.md)
 - [Blender to glTF/GLB pipeline](knowledge/WEB-GLTF-BLENDER-PIPELINE.md)
 - [Draco vs Meshopt](knowledge/WEB-DRACO-VS-MESHOPT.md)
