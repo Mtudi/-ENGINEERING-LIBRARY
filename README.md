@@ -35,6 +35,13 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
 ## Start here
+- [Authentication Systems & Identity Security — Round 08](research/ROUND-08-AUTHENTICATION-IDENTITY-SECURITY.md)
+- [Authentication & Identity Fundamentals](knowledge/WEB-AUTH-IDENTITY-FUNDAMENTALS.md)
+- [Server Sessions vs JWT](knowledge/WEB-SESSION-VS-JWT.md)
+- [OAuth, OIDC & PKCE](knowledge/WEB-OAUTH-OIDC-PKCE.md)
+- [Browser Sessions, Cookies & Storage](knowledge/WEB-BROWSER-SESSION-COOKIES.md)
+- [Passkeys, MFA & Account Recovery](knowledge/WEB-PASSKEYS-MFA-RECOVERY.md)
+- [Supabase Auth, SSR & Security](knowledge/WEB-SUPABASE-AUTH-SSR-SECURITY.md)
 - [Design Identity & Smoothness Standard](standards/DESIGN-IDENTITY-AND-SMOOTHNESS.md)
 - [Lando Norris-Inspired Motorsport Experience — Project Case Study](projects/LANDO-NORRIS-INSPIRED-MOTORSPORT-EXPERIENCE.md)
 - [Backend, APIs & Database Architecture — Round 07](research/ROUND-07-BACKEND-API-DATABASE-ARCHITECTURE.md)
