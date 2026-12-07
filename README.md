@@ -36,6 +36,8 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 
 
 ## Start here
+- [Library Completion Audit & Execution Gates](standards/LIBRARY-COMPLETION-AUDIT.md)
+- [Engineering Experiment Report Template](templates/ENGINEERING-EXPERIMENT-REPORT.md)
 - [Advanced Audio Engineering & Interactive Sound — Round 16](research/ROUND-16-ADVANCED-AUDIO-ENGINEERING-INTERACTIVE-SOUND.md)
 - [Web Audio API Graph Architecture](knowledge/WEB-AUDIO-API-GRAPH-ARCHITECTURE.md)
 - [Audio Scheduling & Animation Synchronization](knowledge/WEB-AUDIO-SCHEDULING-SYNC.md)
