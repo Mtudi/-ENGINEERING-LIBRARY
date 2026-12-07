@@ -1,7 +1,7 @@
 # Three.js Resource Lifecycle Lab
 
 - **Status:** Implemented prototype; runtime validation pending
-- **Evidence:** CODE REVIEW PENDING / NOT RUN
+- **Evidence:** PARTIALLY VERIFIED — source retrieved and refined; browser runtime validation blocked
 - **Purpose:** Observe explicit creation and disposal of a small, isolated Three.js scene payload.
 - **Dependency:** Three.js 0.180.0 via jsDelivr import map.
 
@@ -46,14 +46,15 @@ After each dispose operation, the counts attributable to the generated payload s
 
 - **JavaScript syntax:** PASS — the retrieved `main.js` source was checked with Node.js `--check` (parser-level validation only).
 - **Code review refinement:** reduced-motion preference now disables the continuous animation loop; diagnostics update after rendered state changes rather than writing DOM values every animation frame; the media-query listener is explicitly removed during cleanup.
-- **Browser / WebGL interaction:** NOT RUN — the execution environment could not reach GitHub or the jsDelivr CDN, so the real Three.js module could not be loaded for an end-to-end run.
+- **Browser availability check:** BLOCKED — Chromium is installed, but a direct request to `raw.githubusercontent.com` failed with `Could not resolve host`; the CDN dependency therefore could not be fetched.
+- **Browser / WebGL interaction:** NOT RUN — Chromium was not used to claim an application run because the real Three.js module could not be loaded. No Create/Dispose interaction was executed.
 - **GPU memory profiling:** NOT RUN.
 
 This is not a browser-tested or production-ready component. Complete the controlled browser procedure above before drawing conclusions about runtime resource reclamation.
 
 ## Limitations
 
-- No browser run, GPU profiling, memory snapshot, or automated test has been performed yet.
+- No application browser run, GPU profiling, memory snapshot, or automated E2E test has been performed yet. Chromium availability alone is not runtime validation.
 - This lab does not test GLTFLoader caches, shared assets, render targets, skeletons, shader uniforms, post-processing, or context loss.
 - The payload owns its own geometry, material, and texture. Do not copy its disposal logic blindly to shared resources.
 - The page requires WebGL and CDN access. It has no production fallback UI.
