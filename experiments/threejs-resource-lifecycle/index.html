@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#090b10" />
-    <meta name="description" content="A small Three.js resource lifecycle and disposal experiment." />
-    <title>Three.js Resource Lifecycle Lab</title>
+    <meta name="description" content="A controlled Three.js experiment for shared GPU resource ownership and reference counting." />
+    <title>Three.js Shared Resource Lab</title>
     <link rel="stylesheet" href="./style.css" />
     <script type="importmap">
       {
@@ -20,18 +20,18 @@
     <main class="shell">
       <header class="topbar">
         <a class="brand" href="./">MATUDI <span>ENGINEERING LAB</span></a>
-        <span class="status"><i></i> EXPERIMENT 001</span>
+        <span class="status"><i></i> EXPERIMENT 002</span>
       </header>
 
       <section class="intro">
-        <p class="eyebrow">THREE.JS / RESOURCE MANAGEMENT</p>
-        <h1>Build it.<br /><em>Dispose it.</em></h1>
-        <p class="lede">A controlled scene to observe geometry, material, and texture lifecycle behavior.</p>
+        <p class="eyebrow">THREE.JS / SHARED RESOURCE OWNERSHIP</p>
+        <h1>Share it.<br /><em>Release it right.</em></h1>
+        <p class="lede">Multiple 3D payloads share one texture. Reference counting keeps it alive until the final consumer releases it.</p>
       </section>
 
-      <section class="workspace" aria-label="Three.js experiment">
+      <section class="workspace" aria-label="Three.js shared resource experiment">
         <div class="viewport">
-          <canvas id="scene" aria-label="Rotating 3D objects created by the experiment"></canvas>
+          <canvas id="scene" aria-label="3D objects sharing one texture"></canvas>
           <div class="viewport-label">LIVE WEBGL VIEW</div>
           <div id="object-count" class="object-count">0 PAYLOADS</div>
         </div>
@@ -39,20 +39,21 @@
         <aside class="panel">
           <p class="eyebrow">CONTROLS</p>
           <div class="actions">
-            <button id="create-one" class="primary">Create payload</button>
-            <button id="create-five">Create 5</button>
+            <button id="create-one" class="primary">Create consumer</button>
+            <button id="create-five">Create 5 consumers</button>
             <button id="dispose-all" class="danger">Dispose all</button>
           </div>
-          <p id="feedback" class="feedback" role="status" aria-live="polite">Ready. No payloads allocated.</p>
+          <p id="feedback" class="feedback" role="status" aria-live="polite">Ready. No consumers allocated.</p>
 
           <div class="divider"></div>
-          <p class="eyebrow">RENDERER DIAGNOSTICS</p>
+          <p class="eyebrow">RESOURCE DIAGNOSTICS</p>
           <dl class="metrics">
             <div><dt>Geometries</dt><dd id="geometries">—</dd></div>
-            <div><dt>Textures</dt><dd id="textures">—</dd></div>
+            <div><dt>Textures (renderer)</dt><dd id="textures">—</dd></div>
+            <div><dt>Shared texture refs</dt><dd id="texture-refs">0</dd></div>
             <div><dt>Draw calls</dt><dd id="calls">—</dd></div>
           </dl>
-          <p class="note">Renderer counters are diagnostic counts, not GPU memory in bytes. Internal renderer resources may remain counted.</p>
+          <p class="note">One shared texture should serve N consumers. Its reference count must reach zero before disposal. Renderer counters are diagnostic counts, not GPU memory bytes.</p>
         </aside>
       </section>
 
