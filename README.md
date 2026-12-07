@@ -20,6 +20,7 @@ Capture technical knowledge discovered while building projects. Each entry shoul
 - `projects/` — case studies, architecture decisions, post-mortems
 - `standards/` — engineering, security, accessibility, performance, QA
 - `templates/` — consistent documentation templates
+- `research/` — discovery logs, source evaluations, tool investigations
 
 ## Evidence labels
 - **VERIFIED** — tested or confirmed against an authoritative source, with evidence.
@@ -38,4 +39,6 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 - [Quality gates](standards/QUALITY-GATES.md)
 - [Knowledge note template](templates/KNOWLEDGE-NOTE.md)
 - [Project case-study template](templates/PROJECT-CASE-STUDY.md)
+- [Tool review template](templates/TOOL-REVIEW.md)
+- [Research sources and Reddit protocol](research/SOURCES.md)
 - [Contribution guide](CONTRIBUTING.md)
