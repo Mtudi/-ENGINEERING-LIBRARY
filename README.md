@@ -37,6 +37,14 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 - [Three.js Motion Systems — Time-Based & Scroll-Driven Motion](knowledge/WEB-THREEJS-MOTION-SYSTEMS.md)
 
 ## Start here
+- [Advanced Performance Engineering — Round 13](research/ROUND-13-ADVANCED-PERFORMANCE-ENGINEERING.md)
+- [Performance Measurement & Profiling](knowledge/WEB-PERFORMANCE-MEASUREMENT-PROFILING.md)
+- [CPU & Main-Thread JavaScript Performance](knowledge/WEB-CPU-MAIN-THREAD-JAVASCRIPT.md)
+- [GPU & Three.js Rendering Optimization](knowledge/WEB-GPU-THREEJS-RENDERING-OPTIMIZATION.md)
+- [Browser Memory, Lifecycle & Leak Detection](knowledge/WEB-MEMORY-LIFECYCLE-LEAKS.md)
+- [Network, Asset Loading & Caching](knowledge/WEB-NETWORK-ASSET-LOADING-CACHING.md)
+- [Mobile Performance, Thermal Stability & Battery](knowledge/WEB-MOBILE-PERFORMANCE-THERMAL-BATTERY.md)
+- [Performance Baseline & Regression Template](templates/PERFORMANCE-BASELINE-AND-REGRESSION.md)
 - [Advanced Engineering Patterns — Round 12](research/ROUND-12-ADVANCED-ENGINEERING-PATTERNS.md)
 - [Software Architecture Patterns](knowledge/WEB-ARCHITECTURE-PATTERNS.md)
 - [Practical Design Patterns](knowledge/WEB-DESIGN-PATTERNS-PRACTICAL.md)
