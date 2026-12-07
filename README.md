@@ -35,6 +35,12 @@ Never claim a test, benchmark, audit, or deployment that was not performed. Keep
 Not every note must become reusable. Keep experimental knowledge clearly labelled.
 
 ## Start here
+- [Developer Tools Discovery — Round 03: 3D Assets & Optimization](research/ROUND-03-3D-ASSETS-OPTIMIZATION.md)
+- [Blender to glTF/GLB pipeline](knowledge/WEB-GLTF-BLENDER-PIPELINE.md)
+- [Draco vs Meshopt](knowledge/WEB-DRACO-VS-MESHOPT.md)
+- [KTX2 + Basis Universal textures](knowledge/WEB-KTX2-BASIS-TEXTURES.md)
+- [glTF Transform](knowledge/WEB-GLTF-TRANSFORM.md)
+- [3D Asset QA](knowledge/WEB-3D-ASSET-QA.md)
 - [Developer Tools Discovery — Round 01](research/ROUND-01-DEVELOPER-TOOLS.md)
 - [Developer Tools Discovery — Round 02: Advanced Frontend & Creative Development](research/ROUND-02-ADVANCED-FRONTEND-CREATIVE.md)
 - [Three.js](knowledge/WEB-THREEJS.md)
