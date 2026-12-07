@@ -1,66 +1,83 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090b10" />
-    <meta name="description" content="A controlled Three.js experiment for shared GPU resource ownership and reference counting." />
-    <title>Three.js Shared Resource Lab</title>
-    <link rel="stylesheet" href="./style.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
-        }
-      }
-    </script>
-    <script type="module" src="./main.js"></script>
-  </head>
-  <body>
-    <main class="shell">
-      <header class="topbar">
-        <a class="brand" href="./">MATUDI <span>ENGINEERING LAB</span></a>
-        <span class="status"><i></i> EXPERIMENT 002</span>
-      </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080a0e" />
+  <meta name="description" content="MATUDI Engineering Lab — interactive Three.js shared resource ownership experiment." />
+  <title>MATUDI — Shared Resource Lab / 02</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark">M.</span><span>MATUDI <i>ENGINEERING LAB</i></span></a>
+      <div class="top-meta"><span class="live-dot"></span> INTERACTIVE STUDY <b>02 / 06</b></div>
+    </header>
 
-      <section class="intro">
-        <p class="eyebrow">THREE.JS / SHARED RESOURCE OWNERSHIP</p>
-        <h1>Share it.<br /><em>Release it right.</em></h1>
-        <p class="lede">Multiple 3D payloads share one texture. Reference counting keeps it alive until the final consumer releases it.</p>
-      </section>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>THREE.JS</span> / RESOURCE OWNERSHIP</p>
+        <h1>One asset.<br/><em>Multiple owners.</em></h1>
+        <p class="lede">Explore how a shared GPU resource survives while consumers still need it — and why the final release matters.</p>
+      </div>
+      <div class="hero-index"><span>CORE PRINCIPLE</span><strong>01</strong><small>OWNERSHIP<br/>BEFORE DISPOSAL</small></div>
+    </section>
 
-      <section class="workspace" aria-label="Three.js shared resource experiment">
-        <div class="viewport">
-          <canvas id="scene" aria-label="3D objects sharing one texture"></canvas>
-          <div class="viewport-label">LIVE WEBGL VIEW</div>
-          <div id="object-count" class="object-count">0 PAYLOADS</div>
+    <section class="lab-grid" aria-label="Interactive resource experiment">
+      <div class="scene-panel">
+        <div class="panel-head"><div><span class="section-index">01 / SCENE</span><h2>Consumer field</h2></div><span class="scene-status"><i></i> WEBGL VIEW</span></div>
+        <div class="scene-wrap">
+          <canvas id="scene" aria-label="Three dimensional consumers sharing one texture"></canvas>
+          <div class="scene-overlay scene-overlay--top">LIVE RESOURCE SCENE <span>MAX 08</span></div>
+          <div class="scene-overlay scene-overlay--bottom"><span>GEOMETRY × N</span><span>MATERIAL × N</span><b>TEXTURE × 1</b></div>
         </div>
+        <div class="scene-caption"><span>Each object owns its geometry and material.</span><strong>All consumers lease Texture_01.</strong></div>
+      </div>
 
-        <aside class="panel">
-          <p class="eyebrow">CONTROLS</p>
-          <div class="actions">
-            <button id="create-one" class="primary">Create consumer</button>
-            <button id="create-five">Create 5 consumers</button>
-            <button id="dispose-all" class="danger">Dispose all</button>
-          </div>
-          <p id="feedback" class="feedback" role="status" aria-live="polite">Ready. No consumers allocated.</p>
+      <aside class="control-panel">
+        <div class="panel-head"><div><span class="section-index">02 / CONTROL</span><h2>Run the lifecycle</h2></div></div>
+        <div class="control-actions">
+          <button id="create-one" class="button button--primary"><span>＋</span> Create consumer <kbd>01</kbd></button>
+          <button id="create-five" class="button"><span>＋</span> Create 5 consumers <kbd>05</kbd></button>
+          <button id="dispose-one" class="button"><span>−</span> Release one <kbd>01</kbd></button>
+          <button id="dispose-all" class="button button--danger"><span>×</span> Release all</button>
+        </div>
+        <p id="feedback" class="feedback" role="status" aria-live="polite">System ready. No active consumers.</p>
+        <div class="capacity"><div><span>SCENE CAPACITY</span><b><strong id="payload-count">00</strong> / 08</b></div><div class="capacity-track"><i></i></div></div>
+      </aside>
+    </section>
 
-          <div class="divider"></div>
-          <p class="eyebrow">RESOURCE DIAGNOSTICS</p>
-          <dl class="metrics">
-            <div><dt>Geometries</dt><dd id="geometries">—</dd></div>
-            <div><dt>Textures (renderer)</dt><dd id="textures">—</dd></div>
-            <div><dt>Shared texture refs</dt><dd id="texture-refs">0</dd></div>
-            <div><dt>Draw calls</dt><dd id="calls">—</dd></div>
-          </dl>
-          <p class="note">One shared texture should serve N consumers. Its reference count must reach zero before disposal. Renderer counters are diagnostic counts, not GPU memory bytes.</p>
-        </aside>
-      </section>
+    <section class="insight-grid">
+      <article class="data-panel">
+        <div class="panel-head"><div><span class="section-index">03 / OWNERSHIP MAP</span><h2>Who holds the resource?</h2></div><span class="tiny-label">LIVE STATE</span></div>
+        <div id="resource-map" class="resource-map" aria-live="polite"></div>
+      </article>
+      <article class="data-panel metrics-panel">
+        <div class="panel-head"><div><span class="section-index">04 / DIAGNOSTICS</span><h2>Runtime counters</h2></div><span class="tiny-label">THREE.JS</span></div>
+        <div class="metric"><span>Shared texture leases</span><strong id="texture-refs">00</strong></div>
+        <div class="metric"><span>Renderer geometries</span><strong id="geometries">—</strong></div>
+        <div class="metric"><span>Renderer textures</span><strong id="textures">—</strong></div>
+        <div class="metric"><span>Draw calls</span><strong id="calls">—</strong></div>
+        <p class="metric-note">Renderer counters are diagnostic counts, not GPU memory in bytes. Compare stable baselines across repeated cycles.</p>
+      </article>
+    </section>
 
-      <footer>
-        <span>LEARN → DOCUMENT → STORE → REUSE</span>
-        <span>THREE.JS 0.180.0</span>
-      </footer>
-    </main>
-  </body>
+    <section class="event-panel">
+      <div class="panel-head"><div><span class="section-index">05 / EVENT TRACE</span><h2>Lifecycle timeline</h2></div><span class="tiny-label">LATEST 07 EVENTS</span></div>
+      <ol id="event-log" class="event-log"></ol>
+    </section>
+
+    <section class="principle">
+      <span class="principle-mark">!</span>
+      <div><span class="section-index">ENGINEERING RULE</span><p>A consumer may release its lease. <strong>Only the resource owner may dispose the shared asset — and only when the reference count reaches zero.</strong></p></div>
+    </section>
+
+    <footer><span>MATUDI ENGINEERING LIBRARY</span><span>LEARN → TEST → DOCUMENT → REUSE</span><span>THREE.JS 0.180.0</span></footer>
+  </main>
+</body>
 </html>
