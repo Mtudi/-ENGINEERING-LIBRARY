@@ -36,6 +36,14 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 
 
 ## Start here
+- [Advanced Audio Engineering & Interactive Sound — Round 16](research/ROUND-16-ADVANCED-AUDIO-ENGINEERING-INTERACTIVE-SOUND.md)
+- [Web Audio API Graph Architecture](knowledge/WEB-AUDIO-API-GRAPH-ARCHITECTURE.md)
+- [Audio Scheduling & Animation Synchronization](knowledge/WEB-AUDIO-SCHEDULING-SYNC.md)
+- [Audio-Reactive Visuals — FFT & Beat Detection](knowledge/WEB-AUDIO-REACTIVE-VISUALS-FFT.md)
+- [Three.js Spatial Audio](knowledge/WEB-THREEJS-SPATIAL-AUDIO.md)
+- [Audio UX — Autoplay & Latency](knowledge/WEB-AUDIO-UX-AUTOPLAY-LATENCY.md)
+- [AudioWorklet & Audio Performance](knowledge/WEB-AUDIO-WORKLETS-PERFORMANCE.md)
+- [Interactive Audio QA Checklist](templates/INTERACTIVE-AUDIO-QA-CHECKLIST.md)
 - [Advanced Animation & Motion Engineering — Round 15](research/ROUND-15-ADVANCED-ANIMATION-MOTION-ENGINEERING.md)
 - [Motion System Architecture](knowledge/WEB-MOTION-SYSTEM-ARCHITECTURE.md)
 - [GSAP Timelines & ScrollTrigger Patterns](knowledge/WEB-GSAP-TIMELINES-SCROLLTRIGGER-PATTERNS.md)
