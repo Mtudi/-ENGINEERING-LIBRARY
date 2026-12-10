@@ -88,6 +88,21 @@ When the user asks for design work or says “Design”, do not silently choose 
 - In Figma, invoke `matudi-design-engineering` on a harmless design task and verify that the saved skill's guidance is applied.
 - For Research AI products without persistent context files, evaluate per-tool project instructions, saved system prompts, or manual reference attachment; do not assume GitHub URL ingestion.
 
+## Follow-up verification — 2026-12-10
+
+### Lovable — CONFIGURATION READ-BACK VERIFIED
+- Re-read Workspace Knowledge through the connected API: 2,471 characters returned; it contains the Engineering Library reference and MATUDI PES guidance.
+- Re-read the complete `matudi-engineering-workflow` Workspace Skill: 3,777 characters returned; it contains task decomposition, design-before-implementation, the 14 MATUDI PES readiness layers, QA gates, and design guidance.
+- Re-listed the workspace: exactly 10 projects were returned, with no additional page.
+- Read Project Knowledge for all 10 projects. Every project returned empty content (0 characters). Therefore the MATUDI rules currently live at workspace scope, not project scope.
+- The project list showed nine projects with `is_published=false` and one existing project, `Matudi Christmas`, with `is_published=true`. This is an observed project state, not a publish action performed in this audit.
+- No project knowledge was changed and no project was edited or published during this follow-up.
+- Agent runtime behavior remains unverified. A real agent prompt may consume build credits, so no agent task was started.
+
+### Figma — CREATION RECEIPT VERIFIED; RUNTIME STILL PENDING
+- The successful create response confirms the personal Custom Skill was saved. The available connected Figma tool surface does not expose a Custom Skill list/read/invoke operation in this session.
+- Therefore no independent read-back or runtime invocation could be performed through the current connector. Verify invocation in the signed-in Figma UI before treating runtime adoption as confirmed.
+
 ## Known limitations
 
-This audit used connected account APIs and tool descriptions. It did not execute Claude Code, Gemini CLI, GitHub Copilot, or Lovable's coding agent in their native user interfaces. Therefore, repository adapter creation/read-back and Figma Skill creation are verified, but end-to-end runtime compliance remains unverified.
+This audit used connected account APIs and tool descriptions. It did not execute Claude Code, Gemini CLI, GitHub Copilot, or Lovable's coding agent in their native user interfaces. Therefore, repository adapter creation/read-back, Lovable workspace configuration read-back, and Figma Skill creation are verified. End-to-end runtime compliance remains unverified; Lovable project-level knowledge is empty across all 10 inspected projects.
