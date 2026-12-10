@@ -159,3 +159,8 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 - [Project case-study template](templates/PROJECT-CASE-STUDY.md)
 - [Tool review template](templates/TOOL-REVIEW.md)
 - [Research sources and Reddit protocol](research/SOURCES.md)
+
+
+## AI onboarding
+
+AI assistants and coding agents should begin with [AGENTS.md](AGENTS.md), then read the [MATUDI AI Collaboration Profile](profiles/MATUDI-AI-COLLABORATION-PROFILE.md). These files define the collaboration context and repository contribution rules. This is documentation, not automatic cross-platform synchronization; each tool must independently load or be given these instructions.
