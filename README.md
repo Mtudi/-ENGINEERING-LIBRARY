@@ -163,4 +163,11 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 
 ## AI onboarding
 
-AI assistants and coding agents should begin with [AGENTS.md](AGENTS.md), then read the [MATUDI AI Collaboration Profile](profiles/MATUDI-AI-COLLABORATION-PROFILE.md). These files define the collaboration context and repository contribution rules. This is documentation, not automatic cross-platform synchronization; each tool must independently load or be given these instructions.
+AI assistants and coding agents should begin with [AGENTS.md](AGENTS.md), then read the [MATUDI AI Collaboration Profile](profiles/MATUDI-AI-COLLABORATION-PROFILE.md). These files define the canonical collaboration context and repository contribution rules.
+
+Tool-specific bridges:
+- [GitHub Copilot repository instructions](.github/copilot-instructions.md)
+- [Claude Code bridge](CLAUDE.md) — imports `AGENTS.md`
+- [Gemini CLI bridge](GEMINI.md) — imports `AGENTS.md`
+
+These files reduce duplication by pointing tools to the canonical rules. They are loaded only by compatible clients when opened in the correct repository/workspace; they do not create automatic cross-platform synchronization. Verify loading inside each tool (for example, Claude `/context`, Gemini `/memory show`, and Copilot's response References).
