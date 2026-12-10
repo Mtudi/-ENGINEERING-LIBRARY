@@ -18,7 +18,7 @@ Canonical sources:
 | File | Target | Implementation | Verification |
 |---|---|---|---|
 | `AGENTS.md` | Codex and AGENTS-compatible agents | Canonical rules and profile links | Existing file read back |
-| `.github/copilot-instructions.md` | GitHub Copilot repository instructions | Short rules + direction to AGENTS.md | Created; read-back pending |
+| `.github/copilot-instructions.md` | GitHub Copilot repository instructions | Short rules + direction to AGENTS.md | Created and read back through GitHub API; runtime loading not tested |
 | `CLAUDE.md` | Claude Code | Imports `@AGENTS.md` to avoid duplicated rules | Created; runtime load not tested |
 | `GEMINI.md` | Gemini CLI | Imports `@./AGENTS.md` | Created; runtime load not tested |
 
@@ -51,16 +51,22 @@ Workspace: owner access confirmed.
 - Agent Runs query for the previous 30 days returned no projects with observed agent-run data.
 - This does not prove that Vercel has no agent capability; it only records no matching telemetry in that query.
 
-### Figma — CAPABILITY FOUND; NOT CONFIGURED
-- The connected tool surface exposes personal Custom Skill creation.
-- Figma's workflow requires the selected writable plan, exact skill name, description, and full instructions to be shown to the user, followed by explicit confirmation before creation.
-- No Figma Custom Skill was created. Sharing/publishing is a separate Figma UI action.
+### Figma — CUSTOM SKILL CREATED; RUNTIME NOT VERIFIED
+- The connected Figma identity was inspected before setup. The selected plan was `Muqtada Diaa's team` (`team::1705067454932985714`); the account reported role `admin`, although its seat/tier fields showed `View` / `starter`. The create operation itself is the authoritative evidence that this save was accepted.
+- After the complete skill name, description, and instructions were shown and explicitly approved, the personal Custom Skill `matudi-design-engineering` was created successfully.
+- Returned Skill ID: `196405`; canonical resource URI: `skill://figma/196405/matudi-design-engineering/SKILL.md`.
+- The creation response returned a successful saved-skill receipt. Runtime invocation inside the Figma product has not yet been tested.
+- Sharing or publishing the skill is separate and was not performed.
 
 ### Notion — PARTIALLY VERIFIED
 - Setup guidance was available.
 - Workspace Custom Agent enumeration was not available under the inspected account capability.
 - A basic keyword search did not locate MATUDI-specific content; no Notion pages or agent settings were changed.
 - Do not infer absence of all Notion AI features from this limited check.
+
+## User-approved design collaboration preference
+
+When the user asks for design work or says “Design”, do not silently choose a single visual direction. First present two or more materially distinct, clearly explained design directions (or a concise set of options when appropriate), then wait for the user's selection before committing to a direction. This preference applies to design decisions, not routine technical execution. Continue to use engineering judgment for implementation details, while preserving user approval for consequential visual direction choices.
 
 ## Safety and implementation rules
 
@@ -79,9 +85,9 @@ Workspace: owner access confirmed.
 - In Gemini CLI, run `/memory show` and confirm the import.
 - In Copilot, verify the instruction file appears in a response's References.
 - In Lovable, run a harmless read-only task in a project and inspect whether the agent follows Workspace Knowledge and the skill.
-- Before Figma setup, present the complete candidate Custom Skill and obtain the required explicit confirmation.
+- In Figma, invoke `matudi-design-engineering` on a harmless design task and verify that the saved skill's guidance is applied.
 - For Research AI products without persistent context files, evaluate per-tool project instructions, saved system prompts, or manual reference attachment; do not assume GitHub URL ingestion.
 
 ## Known limitations
 
-This audit used connected account APIs and tool descriptions. It did not execute Claude Code, Gemini CLI, GitHub Copilot, or Lovable's coding agent in their native user interfaces. Therefore, adapter creation and configuration read-back are verified, but end-to-end agent compliance remains unverified.
+This audit used connected account APIs and tool descriptions. It did not execute Claude Code, Gemini CLI, GitHub Copilot, or Lovable's coding agent in their native user interfaces. Therefore, repository adapter creation/read-back and Figma Skill creation are verified, but end-to-end runtime compliance remains unverified.
