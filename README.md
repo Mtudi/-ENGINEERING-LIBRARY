@@ -162,6 +162,7 @@ Not every note must become reusable. Keep experimental knowledge clearly labelle
 
 
 ## AI onboarding
+- [AI Agent Onboarding & Context Bridges](research/AI-AGENT-ONBOARDING-AND-CONTEXT-BRIDGES.md) — tool-specific instruction files, platform setup status, evidence, and remaining verification gates.
 
 AI assistants and coding agents should begin with [AGENTS.md](AGENTS.md), then read the [MATUDI AI Collaboration Profile](profiles/MATUDI-AI-COLLABORATION-PROFILE.md). These files define the canonical collaboration context and repository contribution rules.
 
