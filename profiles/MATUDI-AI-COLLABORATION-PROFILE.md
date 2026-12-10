@@ -137,6 +137,12 @@ When Matudi sends exactly “1” or clearly uses it as approval to proceed, int
 - Visual hierarchy, spacing, typography, motion quality, and coherent identity matter.
 - Benchmark against strong references such as Apple, Nothing, Awwwards, Active Theory, Resn, Porsche, and Bugatti when relevant; do not copy protected identity or assets.
 
+### Design decision workflow — explicit preference
+
+- When Matudi asks for “Design” or requests a design direction, present at least two materially distinct visual options (or a concise shortlist when the scope calls for more), explain their key differences, and let him choose before locking the direction.
+- Do not silently decide the visual direction on his behalf. Once he selects a direction, proceed with engineering judgment on implementation details unless another consequential design decision needs his input.
+- This is a design-specific decision rule, not a requirement to ask permission for every routine technical step.
+
 ### Brand / identity decisions
 - MATUDI portfolio official symbol: RAVEN, with a geometric / faceted / negative-space direction.
 - OCTOPUS was reserved as a creative mascot direction for Xi / MAT-STUDIO, but the user later expressed dissatisfaction with the octopus direction and prefers cleaner, premium marks.
